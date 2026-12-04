@@ -353,4 +353,4 @@ LOG.md              each iteration of the replay loop
 
 ## Licence
 
-MIT, as the original. See [LICENSE](LICENSE): the copyright is Pushkal Gupta's.
+MIT, as the original. See [LICENSE](https://github.com/Pushkal-Gupta/pgchangeling-micrograd-rs/blob/main/LICENSE): the copyright is Pushkal Gupta's.
