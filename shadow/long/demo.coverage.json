@@ -1,0 +1,135 @@
+{
+  "tool": "coverage.py 7.18.0 --branch",
+  "scope": [
+    "Code.valueClass",
+    "Code.neuralNet",
+    "Visualize.visualizeGraph"
+  ],
+  "lines": [
+    109,
+    147
+  ],
+  "branches": [
+    14,
+    24
+  ],
+  "files": {
+    "Code/neuralNet.py": {
+      "lines": [
+        41,
+        41
+      ],
+      "branches": [
+        8,
+        8
+      ],
+      "missing_lines": [],
+      "missing_branches": []
+    },
+    "Code/valueClass.py": {
+      "lines": [
+        64,
+        82
+      ],
+      "branches": [
+        6,
+        6
+      ],
+      "missing_lines": [
+        14,
+        33,
+        36,
+        39,
+        56,
+        59,
+        82,
+        83,
+        85,
+        86,
+        87,
+        89,
+        92,
+        93,
+        95,
+        96,
+        97,
+        99
+      ],
+      "missing_branches": []
+    },
+    "Visualize/visualizeGraph.py": {
+      "lines": [
+        4,
+        24
+      ],
+      "branches": [
+        0,
+        10
+      ],
+      "missing_lines": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        22,
+        23,
+        24,
+        26,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37
+      ],
+      "missing_branches": [
+        [
+          11,
+          -10
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          -10
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          23,
+          33
+        ],
+        [
+          27,
+          23
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          33,
+          35
+        ],
+        [
+          33,
+          37
+        ]
+      ]
+    }
+  }
+}

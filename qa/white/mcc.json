@@ -1,0 +1,107 @@
+{
+  "decisions": [
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "Code.valueClass:Value.__add__@L19d0",
+      "line": 19,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(otherVar, Value)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "Code.valueClass:Value.__mul__@L42d0",
+      "line": 42,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(otherVar, Value)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "Code.valueClass:Value.relu@L73d0",
+      "line": 73,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.data < 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "Code.valueClass:Value.__pow__@L92d0",
+      "line": 92,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(otherVar, (int, float))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "Code.neuralNet:Layer.__call__@L30d0",
+      "line": 30,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(outputs) == 1"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "Visualize.visualizeGraph:draw_dot@L27d0",
+      "line": 27,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "n._op"
+    }
+  ],
+  "unreached": []
+}

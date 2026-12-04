@@ -1,0 +1,122 @@
+{
+  "loops": [
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 25871,
+      "id": "Code.valueClass:Value.backward@L113",
+      "infeasible": {},
+      "kind": "for",
+      "line": 113,
+      "max": 65918
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 40176,
+      "id": "Code.neuralNet:Layer.parameters@L34",
+      "infeasible": {},
+      "kind": "for",
+      "line": 34,
+      "max": 16
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 23774,
+      "id": "Code.neuralNet:MLP.__call__@L50",
+      "infeasible": {},
+      "kind": "for",
+      "line": 50,
+      "max": 6
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 19055,
+      "id": "Code.neuralNet:MLP.parameters@L56",
+      "infeasible": {},
+      "kind": "for",
+      "line": 56,
+      "max": 6
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 5153,
+      "id": "Code.neuralNet:MLP.zero_grad@L63",
+      "infeasible": {},
+      "kind": "for",
+      "line": 63,
+      "max": 337
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 917,
+      "id": "Visualize.visualizeGraph:draw_dot@L33",
+      "infeasible": {},
+      "kind": "for",
+      "line": 33,
+      "max": 1984
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 917,
+      "id": "Visualize.visualizeGraph:draw_dot@L23",
+      "infeasible": {},
+      "kind": "for",
+      "line": 23,
+      "max": 1985
+    }
+  ],
+  "unreached": [
+    {
+      "id": "Code.valueClass:Value.backward@L113:0",
+      "iterations": "0",
+      "loop": "Code.valueClass:Value.backward@L113",
+      "reason": "Zero iterations of the loop over topo are infeasible: topo always holds the node backward() was called on."
+    },
+    {
+      "id": "Code.neuralNet:MLP.zero_grad@L63:0",
+      "iterations": "0",
+      "loop": "Code.neuralNet:MLP.zero_grad@L63",
+      "reason": "Zero iterations need a network without parameters, which the wrappers never zero (see the basis path above); the package's tests cover it directly."
+    },
+    {
+      "id": "Visualize.visualizeGraph:draw_dot@L23:0",
+      "iterations": "0",
+      "loop": "Visualize.visualizeGraph:draw_dot@L23",
+      "reason": "Zero iterations of the loop over nodes are infeasible: trace(root) always returns root among the nodes."
+    }
+  ]
+}

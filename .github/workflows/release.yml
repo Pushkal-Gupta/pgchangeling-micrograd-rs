@@ -1,0 +1,51 @@
+name: Release check
+
+# Manual only: a person starts it from the Actions tab (or `gh workflow run release.yml`).
+# It never runs on push, on a tag or on a pull request, and it does not publish: it checks
+# the release-testing gate, runs the checks, and packages the crate. The crate is published
+# to crates.io by hand (`cargo publish`) after this run passes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Gate, tests, clippy and cargo package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: The release-testing gate passed for this version
+        run: |
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          python3 - "$version" <<'PY'
+          import json, sys
+          rep = json.load(open("qa/report.json"))
+          ids = {t["id"]: t for t in rep["techniques"]}
+          bad = [i for i, t in ids.items() if not (t["ok"] or (not t["applies"] and t["why_not"]))]
+          ok = rep["verdict"] == "pass" and rep["version"] == sys.argv[1] and len(ids) == 24 and not bad
+          print(f"qa/report.json: version {rep['version']}, verdict {rep['verdict']}, {len(ids)} techniques, failing {bad}")
+          raise SystemExit(0 if ok else 1)
+          PY
+      - name: Tests (unit tests, README doctests, every tape)
+        run: cargo test --release --locked
+      - name: Clippy at the strict setting
+        run: cargo clippy --all-targets --locked -- -D warnings -W clippy::pedantic
+      - name: Package (what crates.io would receive) and build it on its own
+        run: |
+          cargo package --locked
+          cargo package --list > package-files.txt
+          cat package-files.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: crate
+          path: target/package/*.crate
+          if-no-files-found: error

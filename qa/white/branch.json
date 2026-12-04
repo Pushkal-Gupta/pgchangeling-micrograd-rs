@@ -1,0 +1,577 @@
+{
+  "original": {
+    "hit": 24,
+    "tool": "coverage.py 7.18.0 --branch",
+    "total": 24,
+    "unreached": []
+  },
+  "port": {
+    "available": true,
+    "branches_hit": 309,
+    "branches_total": 360,
+    "command": "qa/port_coverage.sh /var/folders/0l/wwk_fn355wgcr9rycj56m_5c0000gn/T/tmpfary72aw/cov",
+    "hit": 1668,
+    "tool": "lcov",
+    "total": 1807,
+    "unit": "lines",
+    "unreached": [
+      {
+        "file": "src/adapter.rs",
+        "line": 126
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 313
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 448
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 492
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 540
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 580
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 583
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 587
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 588
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 592
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 593
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 605
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 606
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 607
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 608
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 610
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 614
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 615
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 616
+      },
+      {
+        "file": "src/bigint.rs",
+        "line": 100
+      },
+      {
+        "file": "src/bigint.rs",
+        "line": 126
+      },
+      {
+        "file": "src/bigint.rs",
+        "line": 127
+      },
+      {
+        "file": "src/bigint.rs",
+        "line": 128
+      },
+      {
+        "file": "src/json.rs",
+        "line": 26
+      },
+      {
+        "file": "src/json.rs",
+        "line": 55
+      },
+      {
+        "file": "src/json.rs",
+        "line": 56
+      },
+      {
+        "file": "src/json.rs",
+        "line": 65
+      },
+      {
+        "file": "src/json.rs",
+        "line": 74
+      },
+      {
+        "file": "src/json.rs",
+        "line": 80
+      },
+      {
+        "file": "src/json.rs",
+        "line": 88
+      },
+      {
+        "file": "src/json.rs",
+        "line": 89
+      },
+      {
+        "file": "src/json.rs",
+        "line": 108
+      },
+      {
+        "file": "src/json.rs",
+        "line": 123
+      },
+      {
+        "file": "src/json.rs",
+        "line": 136
+      },
+      {
+        "file": "src/json.rs",
+        "line": 149
+      },
+      {
+        "file": "src/json.rs",
+        "line": 150
+      },
+      {
+        "file": "src/json.rs",
+        "line": 164
+      },
+      {
+        "file": "src/json.rs",
+        "line": 170
+      },
+      {
+        "file": "src/json.rs",
+        "line": 205
+      },
+      {
+        "file": "src/json.rs",
+        "line": 206
+      },
+      {
+        "file": "src/json.rs",
+        "line": 214
+      },
+      {
+        "file": "src/json.rs",
+        "line": 216
+      },
+      {
+        "file": "src/json.rs",
+        "line": 217
+      },
+      {
+        "file": "src/json.rs",
+        "line": 218
+      },
+      {
+        "file": "src/json.rs",
+        "line": 219
+      },
+      {
+        "file": "src/json.rs",
+        "line": 220
+      },
+      {
+        "file": "src/json.rs",
+        "line": 222
+      },
+      {
+        "file": "src/json.rs",
+        "line": 223
+      },
+      {
+        "file": "src/json.rs",
+        "line": 230
+      },
+      {
+        "file": "src/json.rs",
+        "line": 241
+      },
+      {
+        "file": "src/json.rs",
+        "line": 258
+      },
+      {
+        "file": "src/json.rs",
+        "line": 268
+      },
+      {
+        "file": "src/json.rs",
+        "line": 269
+      },
+      {
+        "file": "src/json.rs",
+        "line": 270
+      },
+      {
+        "file": "src/json.rs",
+        "line": 271
+      },
+      {
+        "file": "src/json.rs",
+        "line": 287
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 77
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 78
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 79
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 80
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 81
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 82
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 83
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 85
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 86
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 17
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 18
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 19
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 23
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 24
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 25
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 29
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 30
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 31
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 54
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 55
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 56
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 57
+      },
+      {
+        "file": "src/nn.rs",
+        "line": 59
+      },
+      {
+        "file": "src/number.rs",
+        "line": 55
+      },
+      {
+        "file": "src/number.rs",
+        "line": 56
+      },
+      {
+        "file": "src/number.rs",
+        "line": 58
+      },
+      {
+        "file": "src/number.rs",
+        "line": 67
+      },
+      {
+        "file": "src/number.rs",
+        "line": 115
+      },
+      {
+        "file": "src/pyrandom.rs",
+        "line": 24
+      },
+      {
+        "file": "src/value.rs",
+        "line": 37
+      },
+      {
+        "file": "src/value.rs",
+        "line": 38
+      },
+      {
+        "file": "src/value.rs",
+        "line": 39
+      },
+      {
+        "file": "src/value.rs",
+        "line": 49
+      },
+      {
+        "file": "src/value.rs",
+        "line": 50
+      },
+      {
+        "file": "src/value.rs",
+        "line": 51
+      },
+      {
+        "file": "src/value.rs",
+        "line": 207
+      },
+      {
+        "file": "src/value.rs",
+        "line": 208
+      },
+      {
+        "file": "src/value.rs",
+        "line": 209
+      },
+      {
+        "file": "src/value.rs",
+        "line": 213
+      },
+      {
+        "file": "src/value.rs",
+        "line": 214
+      },
+      {
+        "file": "src/value.rs",
+        "line": 215
+      },
+      {
+        "file": "src/value.rs",
+        "line": 245
+      },
+      {
+        "file": "src/value.rs",
+        "line": 246
+      },
+      {
+        "file": "src/value.rs",
+        "line": 247
+      },
+      {
+        "file": "src/value.rs",
+        "line": 251
+      },
+      {
+        "file": "src/value.rs",
+        "line": 252
+      },
+      {
+        "file": "src/value.rs",
+        "line": 253
+      },
+      {
+        "file": "src/value.rs",
+        "line": 299
+      },
+      {
+        "file": "src/value.rs",
+        "line": 300
+      },
+      {
+        "file": "src/value.rs",
+        "line": 301
+      },
+      {
+        "file": "src/value.rs",
+        "line": 302
+      },
+      {
+        "file": "src/value.rs",
+        "line": 303
+      },
+      {
+        "file": "src/value.rs",
+        "line": 469
+      },
+      {
+        "file": "src/value.rs",
+        "line": 470
+      },
+      {
+        "file": "src/value.rs",
+        "line": 471
+      },
+      {
+        "file": "src/value.rs",
+        "line": 505
+      },
+      {
+        "file": "src/value.rs",
+        "line": 506
+      },
+      {
+        "file": "src/value.rs",
+        "line": 507
+      },
+      {
+        "file": "src/value.rs",
+        "line": 583
+      },
+      {
+        "file": "src/value.rs",
+        "line": 620
+      },
+      {
+        "file": "src/value.rs",
+        "line": 624
+      },
+      {
+        "file": "src/value.rs",
+        "line": 628
+      },
+      {
+        "file": "src/value.rs",
+        "line": 632
+      },
+      {
+        "file": "src/value.rs",
+        "line": 636
+      },
+      {
+        "file": "src/value.rs",
+        "line": 640
+      },
+      {
+        "file": "src/value.rs",
+        "line": 651
+      },
+      {
+        "file": "src/value.rs",
+        "line": 652
+      },
+      {
+        "file": "src/value.rs",
+        "line": 653
+      },
+      {
+        "file": "src/value.rs",
+        "line": 658
+      },
+      {
+        "file": "src/value.rs",
+        "line": 659
+      },
+      {
+        "file": "src/value.rs",
+        "line": 660
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 21
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 22
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 23
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 50
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 104
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 109
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 110
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 111
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 113
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 114
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 115
+      },
+      {
+        "file": "src/viz.rs",
+        "line": 116
+      }
+    ],
+    "why_not": ""
+  }
+}

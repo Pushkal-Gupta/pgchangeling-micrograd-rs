@@ -1,0 +1,95 @@
+{
+  "conditions": [
+    {
+      "condition": "isinstance(otherVar, Value)",
+      "decision": 0,
+      "false": true,
+      "id": "Code.valueClass:Value.__add__@L19d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 19,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(otherVar, Value)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(otherVar, Value)",
+      "decision": 0,
+      "false": true,
+      "id": "Code.valueClass:Value.__mul__@L42d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 42,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(otherVar, Value)",
+      "true": true
+    },
+    {
+      "condition": "self.data < 0",
+      "decision": 0,
+      "false": true,
+      "id": "Code.valueClass:Value.relu@L73d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 73,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self.data < 0",
+      "true": true
+    },
+    {
+      "condition": "isinstance(otherVar, (int, float))",
+      "decision": 0,
+      "false": true,
+      "id": "Code.valueClass:Value.__pow__@L92d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 92,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(otherVar, (int, float))",
+      "true": true
+    },
+    {
+      "condition": "len(outputs) == 1",
+      "decision": 0,
+      "false": true,
+      "id": "Code.neuralNet:Layer.__call__@L30d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 30,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "len(outputs) == 1",
+      "true": true
+    },
+    {
+      "condition": "n._op",
+      "decision": 0,
+      "false": true,
+      "id": "Visualize.visualizeGraph:draw_dot@L27d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 27,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "n._op",
+      "true": true
+    }
+  ],
+  "unreached": []
+}

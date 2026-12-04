@@ -1,0 +1,25 @@
+[package]
+name = "pgchangeling-micrograd"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+description = "Rust port of a scalar autograd engine (Value, Neuron, Layer, MLP), proved by replaying calls recorded from the Python original"
+repository = "https://github.com/Pushkal-Gupta/pgchangeling-micrograd-rs"
+readme = "README.md"
+keywords = ["autograd", "micrograd", "backpropagation", "neural-network", "scalar"]
+categories = ["science", "mathematics"]
+exclude = ["/shadow", "/fuzz", "/.github", "/target", "/verify.sh", "/bench/bench.py", "/qa", "/LOG.md"]
+
+[dependencies]
+
+[[bin]]
+name = "pgchangeling-adapter"
+path = "src/bin/pgchangeling-adapter.rs"
+
+[[example]]
+name = "bench"
+path = "bench/bench.rs"
+
+[profile.release]
+debug = false

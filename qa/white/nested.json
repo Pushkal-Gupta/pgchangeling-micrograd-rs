@@ -1,0 +1,86 @@
+{
+ "replayed": 33354,
+ "reproduced": 33354,
+ "functions": [
+  "Code/valueClass.py:105 build_topo",
+  "Code/valueClass.py:22 _backward",
+  "Code/valueClass.py:45 _backward",
+  "Code/valueClass.py:66 _backward",
+  "Code/valueClass.py:75 _backward",
+  "Code/valueClass.py:85 _backward",
+  "Code/valueClass.py:95 _backward",
+  "Visualize/visualizeGraph.py:10 build"
+ ],
+ "lines_run": {
+  "Code/valueClass.py:105 build_topo": [
+   106,
+   107,
+   108,
+   109,
+   110
+  ],
+  "Code/valueClass.py:22 _backward": [
+   23,
+   24
+  ],
+  "Code/valueClass.py:66 _backward": [
+   67
+  ],
+  "Code/valueClass.py:85 _backward": [
+   86
+  ],
+  "Code/valueClass.py:45 _backward": [
+   46,
+   47
+  ],
+  "Code/valueClass.py:95 _backward": [
+   96
+  ],
+  "Code/valueClass.py:75 _backward": [
+   76
+  ],
+  "Visualize/visualizeGraph.py:10 build": [
+   11,
+   12,
+   13,
+   14,
+   15
+  ]
+ },
+ "branch_outcomes": {
+  "Code/valueClass.py:105 build_topo": {
+   "L106@12": [
+    "left",
+    "right"
+   ],
+   "L108@76": [
+    "left",
+    "right"
+   ]
+  },
+  "Visualize/visualizeGraph.py:10 build": {
+   "L11@12": [
+    "left",
+    "right"
+   ],
+   "L13@76": [
+    "left",
+    "right"
+   ]
+  }
+ },
+ "loop_iterations": {
+  "Code/valueClass.py:105 build_topo": {
+   "0": 1613871,
+   "1": 642772,
+   "2": 1977095,
+   "many": 16453
+  },
+  "Visualize/visualizeGraph.py:10 build": {
+   "0": 1256,
+   "1": 19019,
+   "2": 13962,
+   "many": 11
+  }
+ }
+}

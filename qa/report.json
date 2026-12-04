@@ -1,0 +1,457 @@
+{
+  "package": "pgchangeling-micrograd",
+  "version": "0.1.0",
+  "language": "rust",
+  "upstream": {
+    "package": "micrograd (github.com/Pushkal-Gupta/micrograd)",
+    "version": "a0e1b7a"
+  },
+  "techniques": [
+    {
+      "id": "ep",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 138,
+      "passed": 138,
+      "tape": "shadow/qa/ep.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 138,
+        "total": 138
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": ""
+    },
+    {
+      "id": "bva",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 109,
+      "passed": 109,
+      "tape": "shadow/qa/bva.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 109,
+        "total": 109
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": ""
+    },
+    {
+      "id": "decision",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 14,
+      "passed": 14,
+      "tape": "shadow/qa/decision.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 14,
+        "total": 14
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": ""
+    },
+    {
+      "id": "state",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 19,
+      "passed": 19,
+      "tape": "shadow/qa/state.jsonl",
+      "metric": {
+        "name": "transitions exercised",
+        "hit": 7,
+        "total": 7
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": ""
+    },
+    {
+      "id": "usecase",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 9,
+      "passed": 9,
+      "tape": "shadow/qa/usecase.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 9,
+        "total": 9
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": ""
+    },
+    {
+      "id": "errorguess",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 181,
+      "passed": 181,
+      "tape": "shadow/qa/errorguess.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 181,
+        "total": 181
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": ""
+    },
+    {
+      "id": "pairwise",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 151,
+      "passed": 151,
+      "tape": "shadow/qa/pairwise.jsonl",
+      "metric": {
+        "name": "value pairs covered by the rows",
+        "hit": 922,
+        "total": 922
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": "the rows cover 922 of 922 value pairs"
+    },
+    {
+      "id": "fuzz",
+      "family": "black",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 1200,
+      "passed": 1200,
+      "tape": "shadow/qa/fuzz.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 1200,
+        "total": 1200
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": "seed 0, 200 case(s) per function"
+    },
+    {
+      "id": "statement",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "lines of the ported functions run on the original",
+        "hit": 110,
+        "total": 110
+      },
+      "bar": "Every reachable line of each ported function runs on the original under the tapes, or is listed with a reason; the port's unreached lines are listed.",
+      "ok": true,
+      "notes": "110 of 110 lines of the ported functions run on the original. On the port (lcov): 1668 of 1807 lines, 309 of 360 branches; 139 unreached block(s) listed in the detail. Detail: qa/white/statement.json."
+    },
+    {
+      "id": "branch",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "branches of the ported functions taken on the original",
+        "hit": 24,
+        "total": 24
+      },
+      "bar": "Every branch of each ported function is taken on the original, or listed with a reason; the port's branch coverage is reported where its tool has it.",
+      "ok": true,
+      "notes": "24 of 24 branches of the ported functions taken on the original. On the port (lcov): 1668 of 1807 lines, 309 of 360 branches; 139 unreached block(s) listed in the detail. Detail: qa/white/branch.json. Nested functions (measured with sys.monitoring, qa/white/nested.json): Code/valueClass.py:105 build_topo: loop entries by iterations {'0': 1613871, '1': 642772, '2': 1977095, 'many': 16453}; Visualize/visualizeGraph.py:10 build: loop entries by iterations {'0': 1256, '1': 19019, '2': 13962, 'many': 11}. Code/valueClass.py:105 build_topo: branch outcomes L106@12 left+right, L108@76 left+right; Visualize/visualizeGraph.py:10 build: branch outcomes L11@12 left+right, L13@76 left+right."
+    },
+    {
+      "id": "path",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "original",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "basis paths taken (V = cyclomatic complexity per function)",
+        "hit": 32,
+        "total": 36
+      },
+      "bar": "Each ported function's basis set (V linearly independent paths, McCabe) is taken, or each path not taken is listed with a reason. Full path coverage is infinite once a loop can repeat, so the basis set is the measure.",
+      "ok": true,
+      "notes": "32 of 36 basis paths taken (V = cyclomatic complexity per function). Unreached, 0 without a reason: Code.valueClass:Value.backward#P2, Code.neuralNet:MLP.zero_grad#P2, Visualize.visualizeGraph:draw_dot#P3, Visualize.visualizeGraph:draw_dot#P4. 11035 call(s) left through an exception or a finally block and are not counted as paths. Detail: qa/white/path.json."
+    },
+    {
+      "id": "condition",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "original",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "condition outcomes seen (each atomic condition true and false)",
+        "hit": 12,
+        "total": 12
+      },
+      "bar": "Every atomic condition in the ported functions is seen both true and false on the original, or listed with a reason.",
+      "ok": true,
+      "notes": "12 of 12 condition outcomes seen (each atomic condition true and false). Detail: qa/white/condition.json. Nested functions (measured with sys.monitoring, qa/white/nested.json): Code/valueClass.py:105 build_topo: loop entries by iterations {'0': 1613871, '1': 642772, '2': 1977095, 'many': 16453}; Visualize/visualizeGraph.py:10 build: loop entries by iterations {'0': 1256, '1': 19019, '2': 13962, 'many': 11}. Code/valueClass.py:105 build_topo: branch outcomes L106@12 left+right, L108@76 left+right; Visualize/visualizeGraph.py:10 build: branch outcomes L11@12 left+right, L13@76 left+right."
+    },
+    {
+      "id": "mcc",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "original",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "condition combinations seen (short-circuit vectors, decisions with at most 4 conditions)",
+        "hit": 12,
+        "total": 12
+      },
+      "bar": "Every feasible combination of condition values (as Python's short-circuit evaluation can produce them) is seen for each decision with at most 4 conditions, or listed with a reason; larger decisions are reported.",
+      "ok": true,
+      "notes": "12 of 12 condition combinations seen (short-circuit vectors, decisions with at most 4 conditions). A vector shows T, F or - (not evaluated) per condition. Detail: qa/white/mcc.json."
+    },
+    {
+      "id": "mcdc",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "original",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "conditions shown to independently affect their decision",
+        "hit": 6,
+        "total": 6
+      },
+      "bar": "Each atomic condition has an independence pair on the original: unique-cause MC/DC (other conditions equal, short-circuited ones as don't-care), else masking MC/DC; or it is listed with a reason. Measured on the original only.",
+      "ok": true,
+      "notes": "6 of 6 conditions shown to independently affect their decision. 6 unique-cause, 0 masking. Measured on the original only: no MC/DC tool for the port's language is wired in. Detail: qa/white/mcdc.json."
+    },
+    {
+      "id": "loop",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "original",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "loop iteration classes reached (0, 1, 2, many)",
+        "hit": 25,
+        "total": 28
+      },
+      "bar": "Each for and while loop in the ported functions runs 0, 1, 2 and many (3 or more) times on the original where feasible; an infeasible class is listed with a reason. Comprehensions are not counted as loops.",
+      "ok": true,
+      "notes": "25 of 28 loop iteration classes reached (0, 1, 2, many). Unreached, 0 without a reason: Code.valueClass:Value.backward@L113:0, Code.neuralNet:MLP.zero_grad@L63:0, Visualize.visualizeGraph:draw_dot@L23:0. Most iterations seen in one entry: 65918. Detail: qa/white/loop.json. Nested functions (measured with sys.monitoring, qa/white/nested.json): Code/valueClass.py:105 build_topo: loop entries by iterations {'0': 1613871, '1': 642772, '2': 1977095, 'many': 16453}; Visualize/visualizeGraph.py:10 build: loop entries by iterations {'0': 1256, '1': 19019, '2': 13962, 'many': 11}. Code/valueClass.py:105 build_topo: branch outcomes L106@12 left+right, L108@76 left+right; Visualize/visualizeGraph.py:10 build: branch outcomes L11@12 left+right, L13@76 left+right."
+    },
+    {
+      "id": "dataflow",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "original",
+      "cases": 33354,
+      "passed": 33354,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "def-use pairs exercised (all-uses: c-uses, and p-uses per branch)",
+        "hit": 116,
+        "total": 116
+      },
+      "bar": "All-uses: every def-use pair of a local variable in the ported functions is exercised on the original, or listed with a reason (all-defs follows).",
+      "ok": true,
+      "notes": "116 of 116 def-use pairs exercised (all-uses: c-uses, and p-uses per branch). All-defs: 84 of 84 definitions reach a use. Definitions never used: Code.valueClass:Value.backward:visited@L104. Detail: qa/white/dataflow.json."
+    },
+    {
+      "id": "mutation",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "port",
+      "cases": 300,
+      "passed": 206,
+      "tape": "shadow/*.jsonl",
+      "metric": {
+        "name": "mutants killed",
+        "hit": 206,
+        "total": 289
+      },
+      "bar": "the mutation score is reported and every surviving mutant is classified as equivalent or unreachable with a reason",
+      "ok": true,
+      "notes": "300 mutant(s): 206 killed, 83 survived, 5 unviable, 6 timed out; score 71.3%\na sample of 300 of the 796 mutants of src/ (seed 1), driven by the four main tapes (pgchangeling mutate --sample)\nkills by tape: {'shadow/edge.jsonl': 208, 'shadow/holdout.jsonl': 152, 'shadow/random.jsonl': 151, 'shadow/suite.jsonl': 132}\nevery survivor is classified in qa/spec.toml ([[survivor]], 83 entries); earlier runs and the calls added for their survivors are in LOG.md\ntimed-out mutants count as neither killed nor survived"
+    },
+    {
+      "id": "static",
+      "family": "white",
+      "applies": true,
+      "why_not": "",
+      "side": "port",
+      "cases": 1,
+      "passed": 1,
+      "tape": "",
+      "metric": {
+        "name": "open findings (of all findings)",
+        "hit": 0,
+        "total": 0
+      },
+      "bar": "Zero findings at the strict setting on the port, or each one suppressed with a reason; every tool ran.",
+      "ok": true,
+      "notes": "0 open finding(s) of 0. Tools: clippy clippy 0.1.99. Detail: qa/white/static.json."
+    },
+    {
+      "id": "matrix",
+      "family": "gray",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 6,
+      "passed": 6,
+      "tape": "",
+      "metric": {
+        "name": "functions at the depth their risk requires",
+        "hit": 6,
+        "total": 6
+      },
+      "bar": "each function has at least the cases its risk level requires (low 5, medium 20, high 40), and every one of them matches",
+      "ok": true,
+      "notes": "micrograd_calls:expr risk 3x3=9 high: needs 40, has 22318, 22318 match\nmicrograd_calls:neuron risk 2x3=6 high: needs 40, has 2226, 2226 match\nmicrograd_calls:layer risk 2x2=4 medium: needs 20, has 1706, 1706 match\nmicrograd_calls:mlp_forward risk 3x3=9 high: needs 40, has 3053, 3053 match\nmicrograd_calls:mlp_train risk 3x3=9 high: needs 40, has 2782, 2782 match\nmicrograd_calls:draw risk 2x1=2 low: needs 5, has 1264, 1264 match"
+    },
+    {
+      "id": "regression",
+      "family": "gray",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 33349,
+      "passed": 33349,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "calls matching on every tape",
+        "hit": 33349,
+        "total": 33349
+      },
+      "bar": "the impacted functions' calls replay first, then every tape replays, and every call matches",
+      "ok": true,
+      "notes": "no release tag yet: every function counts as impacted\nimpacted: micrograd_calls:expr, micrograd_calls:neuron, micrograd_calls:layer, micrograd_calls:mlp_forward, micrograd_calls:mlp_train, micrograd_calls:draw\nimpacted first: 33349 of 33349 call(s) match\nthen everything: 33349 of 33349 call(s) on 14 tape(s) match"
+    },
+    {
+      "id": "pattern",
+      "family": "gray",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 178,
+      "passed": 178,
+      "tape": "shadow/qa/pattern.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 178,
+        "total": 178
+      },
+      "bar": "every generated case runs on the original and the port gives the same answer",
+      "ok": true,
+      "notes": "float from LOG.md: \"`0`, which has no sign. The port's data became a `Number`: a float, or a Python int of\"\nbigint from LOG.md: \"any size (`src/bigint.rs`), with Python's mixed arithmetic. From `0**0` (the int 1) the\"\nunicode from LOG.md: 'the line as UTF-8 for every character of a string, which is quadratic on the 100,000-op'"
+    },
+    {
+      "id": "oat",
+      "family": "gray",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 81,
+      "passed": 81,
+      "tape": "shadow/qa/oat.jsonl",
+      "metric": {
+        "name": "cases matching the original",
+        "hit": 81,
+        "total": 81
+      },
+      "bar": "every generated case runs on the original, meets any outcome the spec states, and the port gives the same answer",
+      "ok": true,
+      "notes": "micrograd_calls:expr: L9, 9 runs for levels [3, 3, 3, 3]\nmicrograd_calls:neuron: L9, 9 runs for levels [3, 3, 3, 2]\nmicrograd_calls:layer: L9, 9 runs for levels [3, 3, 3, 3]\nmicrograd_calls:mlp_forward: L18, 18 runs for levels [3, 3, 3, 3, 3, 2]\nmicrograd_calls:mlp_train: L27, 27 runs for levels [3, 3, 3, 3, 3, 3, 3, 1, 2]\nmicrograd_calls:draw: L9, 9 runs for levels [3, 3, 3]"
+    },
+    {
+      "id": "artifact",
+      "family": "gray",
+      "applies": true,
+      "why_not": "",
+      "side": "artifact",
+      "cases": 33350,
+      "passed": 33350,
+      "tape": "shadow/qa/*.jsonl",
+      "metric": {
+        "name": "tape calls and examples passing on the installed artifact",
+        "hit": 33350,
+        "total": 33350
+      },
+      "bar": "the release artifact builds, installs in a fresh environment, and the installed copy passes every tape and README example",
+      "ok": true,
+      "notes": "build: cargo package --quiet --allow-dirty --no-verify --target-dir \"{work}/target\" -> exit 0\nprepare: cargo build --release --quiet --bin pgchangeling-adapter -> exit 0\ntapes on the installed copy: 33349 of 33349 call(s) match\ncargo test --doc in the packaged crate -> exit 0\nREADME examples: 1 of 1 pass"
+    },
+    {
+      "id": "security",
+      "family": "gray",
+      "applies": true,
+      "why_not": "",
+      "side": "both",
+      "cases": 37,
+      "passed": 37,
+      "tape": "",
+      "metric": {
+        "name": "security checks passed",
+        "hit": 3,
+        "total": 3
+      },
+      "bar": "no known vulnerable dependency, no input taking over 1 s on a 100 KB adversarial string, no crash or hang on a 10 MB input within the time and memory limits, no secret or stray file in the package",
+      "ok": true,
+      "notes": "dependency audit not run: The crate has no dependencies (Cargo.lock lists only the crate itself), so there is no dependency to audit.\nmicrograd_calls:expr leaves at about 10 MB: answered in 5.8s, peak 1195 MiB\nmicrograd_calls:expr ops at about 10 MB: answered in 2.3s, peak 289 MiB\nmicrograd_calls:expr backward at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:expr root at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:neuron seed at about 10 MB: answered in 0.0s, peak 2 MiB\nmicrograd_calls:neuron nin at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:neuron x at about 10 MB: answered in 2.0s, peak 358 MiB\nmicrograd_calls:layer seed at about 10 MB: answered in 0.0s, peak 2 MiB\nmicrograd_calls:layer nin at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:layer nout at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:layer x at about 10 MB: answered in 2.4s, peak 358 MiB\nmicrograd_calls:mlp_forward seed at about 10 MB: answered in 0.0s, peak 2 MiB\nmicrograd_calls:mlp_forward nin at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:mlp_forward nouts at about 10 MB: answered in 2.1s, peak 312 MiB\nmicrograd_calls:mlp_forward x at about 10 MB: answered in 2.2s, peak 404 MiB\nmicrograd_calls:mlp_forward params at about 10 MB: answered in 2.0s, peak 289 MiB\nmicrograd_calls:mlp_train seed at about 10 MB: answered in 0.0s, peak 2 MiB\nmicrograd_calls:mlp_train nin at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:mlp_train nouts at about 10 MB: answered in 1.6s, peak 312 MiB\nmicrograd_calls:mlp_train xs at about 10 MB: answered in 1.6s, peak 287 MiB\nmicrograd_calls:mlp_train ys at about 10 MB: answered in 2.3s, peak 314 MiB\nmicrograd_calls:mlp_train steps at about 10 MB: answered in 0.0s, peak 1 MiB\nmicrograd_calls:mlp_train loss at about 10 MB: answered in 0.3s, peak 34 MiB\nmicrograd_calls:draw leaves at about 10 MB: answered in 3.9s, peak 774 MiB\nmicrograd_calls:draw ops at about 10 MB: answered in 1.9s, peak 287 MiB\nmicrograd_calls:draw labels at about 10 MB: answered in 2.8s, peak 287 MiB\nbacktracking probe: 8 of 8 adversarial 100 KB input(s) answered within 1s\nscanned pgchangeling-micrograd-0.1.0.crate: no secrets or stray files"
+    }
+  ],
+  "tools": {
+    "cargo": "cargo 1.99.0 (5f94df478 2026-08-27) (Homebrew)",
+    "clippy": "clippy 0.1.99",
+    "coverage": "7.18.0",
+    "coverage.py": "7.18.0",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "lcov": "lcov",
+    "pgchangeling": "0.3.0",
+    "pydantic": "2.14.4",
+    "python": "3.11.4",
+    "uv": "uv 0.13.6 (329bf9448 2026-10-26 aarch64-apple-darwin)"
+  },
+  "verdict": "pass",
+  "date": "2026-12-04"
+}

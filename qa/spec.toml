@@ -1,0 +1,1163 @@
+# Release-testing spec for pgchangeling-micrograd (the Rust port), in the format of
+# pgchangeling.qa.spec. The functions are the JSON wrappers in fuzz/micrograd_calls.py:
+# micrograd works with a graph of Value objects, so each wrapper builds the graph from
+# JSON, runs the original and returns plain values. Every case is recorded on the
+# original (github.com/Pushkal-Gupta/micrograd at a0e1b7a, found by the wrapper in
+# MICROGRAD_SRC or qa/work/micrograd) and replayed on the port's adapter.
+
+[package]
+name = "pgchangeling-micrograd"
+version = "0.1.0"
+language = "rust"
+upstream = "micrograd (github.com/Pushkal-Gupta/micrograd)"
+upstream_version = "a0e1b7a"
+original_path = "fuzz"
+port_cmd = ["target/release/pgchangeling-adapter"]
+port_src = ["src/*.rs", "src/bin/pgchangeling-adapter.rs"]
+build = "cargo build --release --quiet --bin pgchangeling-adapter"
+readme = "README.md"
+log = "LOG.md"
+
+[artifact]
+# The packaged crate (cargo package) is unpacked, built and served from its own folder.
+prepare = "cargo build --release --quiet --bin pgchangeling-adapter"
+serve = ["target/release/pgchangeling-adapter"]
+
+[security]
+audit_why = "The crate has no dependencies (Cargo.lock lists only the crate itself), so there is no dependency to audit."
+allow = [
+  { path = "*/Cargo.toml.orig", why = "cargo package always puts the manifest as written next to the normalized Cargo.toml; it holds no secret" },
+]
+
+[depth]
+low = 5
+medium = 20
+high = 40
+
+# --- expr: a graph from leaves and ops, then backward() ------------------------------------
+
+[[function]]
+target = "micrograd_calls:expr"
+source = "fuzz/micrograd_calls.py"
+risk = { likelihood = 3, impact = 3 }
+patterns = ["float", "bigint"]
+
+  [[function.param]]
+  name = "leaves"
+  type = "list"
+  nominal = [2.0, -3.0, 10.0]
+  min_len = 1
+  max_len = 6
+    [[function.param.class]]
+    name = "ordinary floats"
+    values = [[2.0, -3.0, 10.0], [0.5, 1.5, -0.25]]
+    [[function.param.class]]
+    name = "zeros"
+    values = [[0.0, -0.0, 0.0]]
+    [[function.param.class]]
+    name = "integers"
+    values = [[3, -2, 7]]
+    [[function.param.class]]
+    name = "non-finite"
+    values = [["inf", "-inf", "nan"], ["nan", 1.0, 2.0]]
+    [[function.param.class]]
+    name = "huge and tiny"
+    values = [[1e300, 5e-324, -1e300], [400.0, -800.0, 1e-200]]
+    [[function.param.class]]
+    name = "not numbers"
+    valid = false
+    values = [[true, 1.0, 2.0], ["x", 1.0, 2.0], [{}, 1.0, 2.0]]
+
+  [[function.param]]
+  name = "ops"
+  type = "list"
+  nominal = [["mul", 0, 1], ["add", 3, 2], ["tanh", 4]]
+    [[function.param.class]]
+    name = "arithmetic"
+    values = [[["mul", 0, 1], ["add", 3, 2], ["sub", 4, 0]], [["div", 0, 1], ["neg", 3]]]
+    [[function.param.class]]
+    name = "with constants"
+    values = [[["add_c", 0, 1.5], ["rsub_c", 2.0, 3], ["rdiv_c", 1.0, 4], ["rmul_c", 3, 5]]]
+    [[function.param.class]]
+    name = "activations"
+    values = [[["tanh", 0], ["relu", 1], ["exp", 2]], [["relu", 1], ["neg", 3], ["pow", 4, 0]]]
+    [[function.param.class]]
+    name = "integer powers"
+    values = [[["pow", 0, 2], ["pow", 1, 3], ["pow", 2, -1]]]
+    [[function.param.class]]
+    name = "fractional power of a negative"
+    values = [[["pow", 1, 0.5]]]
+    [[function.param.class]]
+    name = "division by zero"
+    values = [[["sub", 0, 0], ["div", 1, 3]]]
+    [[function.param.class]]
+    name = "reused nodes"
+    values = [[["add", 0, 0], ["mul", 3, 3], ["mul", 4, 0]]]
+    [[function.param.class]]
+    name = "none"
+    values = [[]]
+    [[function.param.class]]
+    name = "bad index"
+    valid = false
+    values = [[["add", 0, 9]], [["add", 0, 1.0]]]
+    [[function.param.class]]
+    name = "unknown op"
+    valid = false
+    values = [[["sqrt", 0]], [["add", 0]]]
+
+  [[function.param]]
+  name = "backward"
+  type = "int"
+  optional = true
+  keyword = true
+  nominal = 1
+  min = 0
+  max = 3
+
+  [[function.param]]
+  name = "root"
+  type = "int"
+  optional = true
+  keyword = true
+  nominal = -1
+  min = -3
+  max = 2
+
+  [[function.rule]]
+  name = "a fractional power of a negative number is complex"
+  when = { ops = "fractional power of a negative", leaves = "ordinary floats" }
+  expect = "error:ComplexValue"
+
+  [[function.rule]]
+  name = "dividing by a node that is zero raises ZeroDivisionError"
+  when = { ops = "division by zero", leaves = "ordinary floats" }
+  expect = "error:ZeroDivisionError"
+
+  [[function.rule]]
+  name = "arithmetic on ordinary floats gives a result"
+  when = { ops = "arithmetic", leaves = "ordinary floats" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a leaf that is not a number raises TypeError"
+  when = { leaves = "not numbers" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "an index past the nodes raises IndexError"
+  when = { ops = "bad index", leaves = "ordinary floats" }
+  expect = "error"
+
+  [[function.rule]]
+  name = "an unknown op raises ValueError"
+  when = { ops = "unknown op", leaves = "ordinary floats" }
+  expect = "error:ValueError"
+
+  [[function.rule]]
+  name = "huge leaves through tanh overflow"
+  when = { leaves = "huge and tiny", ops = "activations" }
+  expect = "error"
+
+  [[function.errorguess]]
+  args = [[2.0], [["pow", 0, "2"]]]
+  why = "a string exponent reaches the original's assert"
+
+  [[function.errorguess]]
+  args = [[2.0], [["pow", 0, true]]]
+  why = "a boolean exponent is a Python int with no Rust counterpart; the wrapper refuses it"
+
+  [[function.errorguess]]
+  args = [[-1.0], [["relu", 0], ["neg", 1], ["pow", 2, 0], ["add", 3, 3], ["pow", 4, 1024]]]
+  why = "relu's int 0 grows into an exact int past the float range"
+
+  [[function.errorguess]]
+  args = [[355.0], [["tanh", 0]]]
+  why = "tanh overflows through exp(2x) long before tanh itself saturates"
+
+  [[function.errorguess]]
+  args = [[0.5], [["add_c", -1, 1.0], ["add_c", -1, 1.0]]]
+  kwargs = { backward = 3 }
+  why = "repeated backward() adds to every gradient again"
+
+# --- networks ------------------------------------------------------------------------------
+
+[[function]]
+target = "micrograd_calls:neuron"
+source = "fuzz/micrograd_calls.py"
+risk = { likelihood = 2, impact = 3 }
+patterns = ["float", "bigint"]
+
+  [[function.param]]
+  name = "seed"
+  type = "int"
+  nominal = 1337
+  min = 0
+  max = 4294967296
+    [[function.param.class]]
+    name = "small"
+    values = [0, 1, 1337]
+    [[function.param.class]]
+    name = "past 32 bits"
+    values = [4294967296, 4611686018427387905]
+    [[function.param.class]]
+    name = "negative"
+    values = [-1, -1337]
+    [[function.param.class]]
+    name = "not an integer"
+    valid = false
+    values = [1.0, "1", true]
+
+  [[function.param]]
+  name = "nin"
+  type = "int"
+  nominal = 2
+  min = 0
+  max = 5
+
+  [[function.param]]
+  name = "x"
+  type = "list"
+  nominal = [2.0, 3.0]
+    [[function.param.class]]
+    name = "as many as weights"
+    values = [[2.0, 3.0]]
+    [[function.param.class]]
+    name = "fewer"
+    values = [[2.0]]
+    [[function.param.class]]
+    name = "more"
+    values = [[2.0, 3.0, 4.0]]
+    [[function.param.class]]
+    name = "saturating"
+    values = [[400.0, 0.0], [1e300, 1e300]]
+    [[function.param.class]]
+    name = "not numbers"
+    valid = false
+    values = [["a", 1.0]]
+
+  [[function.param]]
+  name = "as_values"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = false
+
+  [[function.rule]]
+  name = "a seed that is not an integer raises TypeError"
+  when = { seed = "not an integer" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "an input that is not a number raises TypeError"
+  when = { x = "not numbers" }
+  expect = "error:TypeError"
+
+[[function]]
+target = "micrograd_calls:layer"
+source = "fuzz/micrograd_calls.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "seed"
+  type = "int"
+  nominal = 9
+  min = 0
+  max = 4294967296
+
+  [[function.param]]
+  name = "nin"
+  type = "int"
+  nominal = 2
+  min = 0
+  max = 4
+
+  [[function.param]]
+  name = "nout"
+  type = "int"
+  nominal = 3
+  min = 0
+  max = 4
+    [[function.param.class]]
+    name = "none"
+    values = [0]
+    [[function.param.class]]
+    name = "one (returns a Value)"
+    values = [1]
+    [[function.param.class]]
+    name = "several (returns a list)"
+    values = [2, 3]
+    [[function.param.class]]
+    name = "negative (no neurons)"
+    values = [-1]
+
+  [[function.param]]
+  name = "x"
+  type = "list"
+  nominal = [1.0, 2.0]
+
+[[function]]
+target = "micrograd_calls:mlp_forward"
+source = "fuzz/micrograd_calls.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "seed"
+  type = "int"
+  nominal = 5
+  min = 0
+  max = 4294967296
+
+  [[function.param]]
+  name = "nin"
+  type = "int"
+  nominal = 3
+  min = 0
+  max = 4
+
+  [[function.param]]
+  name = "nouts"
+  type = "list"
+  nominal = [4, 4, 1]
+    [[function.param.class]]
+    name = "notebook shape"
+    values = [[4, 4, 1]]
+    [[function.param.class]]
+    name = "no layers"
+    values = [[]]
+    [[function.param.class]]
+    name = "hidden layer of one"
+    values = [[1, 3]]
+    [[function.param.class]]
+    name = "wide output"
+    values = [[3, 2]]
+    [[function.param.class]]
+    name = "empty layer"
+    values = [[0], [2, 0, 1]]
+
+  [[function.param]]
+  name = "x"
+  type = "list"
+  nominal = [2.0, 3.0, -1.0]
+
+  [[function.param]]
+  name = "params"
+  type = "list"
+  optional = true
+  keyword = true
+  nominal = [0.1, -0.2, 0.3]
+    [[function.param.class]]
+    name = "a few"
+    values = [[0.1, -0.2, 0.3]]
+    [[function.param.class]]
+    name = "more than there are"
+    values = [[0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]]
+    [[function.param.class]]
+    name = "not numbers"
+    valid = false
+    values = [["x"]]
+
+  [[function.param]]
+  name = "backward"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = true
+
+  [[function.rule]]
+  name = "a hidden layer of one neuron breaks the next layer"
+  when = { nouts = "hidden layer of one" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "backward() on a list of outputs raises AttributeError"
+  when = { nouts = "wide output", backward = "true" }
+  expect = "error:AttributeError"
+
+[[function]]
+target = "micrograd_calls:mlp_train"
+source = "fuzz/micrograd_calls.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "seed"
+  type = "int"
+  nominal = 1337
+  min = 0
+  max = 4294967296
+
+  [[function.param]]
+  name = "nin"
+  type = "int"
+  nominal = 3
+  min = 1
+  max = 3
+
+  [[function.param]]
+  name = "nouts"
+  type = "list"
+  nominal = [4, 4, 1]
+    [[function.param.class]]
+    name = "notebook shape"
+    values = [[4, 4, 1]]
+    [[function.param.class]]
+    name = "single neuron"
+    values = [[1]]
+    [[function.param.class]]
+    name = "wide output"
+    valid = false
+    values = [[2]]
+
+  [[function.param]]
+  name = "xs"
+  type = "list"
+  nominal = [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5], [0.5, 1.0, 1.0], [1.0, -1.0, -1.0]]
+    [[function.param.class]]
+    name = "notebook rows"
+    values = [[[2.0, 3.0, -1.0], [3.0, -1.0, 0.5], [0.5, 1.0, 1.0], [1.0, -1.0, -1.0]]]
+    [[function.param.class]]
+    name = "no rows"
+    values = [[]]
+    [[function.param.class]]
+    name = "one row"
+    values = [[[1.0, 1.0, 1.0]]]
+
+  [[function.param]]
+  name = "ys"
+  type = "list"
+  nominal = [1.0, -1.0, -1.0, 1.0]
+
+  [[function.param]]
+  name = "steps"
+  type = "int"
+  nominal = 5
+  min = 0
+  max = 20
+
+  [[function.param]]
+  name = "lr"
+  type = "float"
+  optional = true
+  keyword = true
+  nominal = 0.05
+  min = 0.0
+  max = 1.0
+
+  [[function.param]]
+  name = "loss"
+  type = "str"
+  optional = true
+  keyword = true
+  nominal = "mse"
+  choices = ["mse", "svm"]
+
+  [[function.param]]
+  name = "zero_grad"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = true
+
+  [[function.rule]]
+  name = "training on no rows: the loss is the int 0, which has no backward()"
+  when = { xs = "no rows", loss = "choice" }
+  expect = "error"
+
+  [[function.rule]]
+  name = "a list output cannot be subtracted from a target"
+  when = { nouts = "wide output" }
+  expect = "error:TypeError"
+
+[[function]]
+target = "micrograd_calls:draw"
+source = "fuzz/micrograd_calls.py"
+risk = { likelihood = 2, impact = 1 }
+
+  [[function.param]]
+  name = "leaves"
+  type = "list"
+  nominal = [2.0, -3.0]
+
+  [[function.param]]
+  name = "ops"
+  type = "list"
+  nominal = [["mul", 0, 1], ["tanh", 2]]
+    [[function.param.class]]
+    name = "small graph"
+    values = [[["mul", 0, 1], ["tanh", 2]]]
+    [[function.param.class]]
+    name = "reused node"
+    values = [[["add", 0, 0]]]
+    [[function.param.class]]
+    name = "powers"
+    values = [[["pow", 0, 2], ["pow", 0, 0.5], ["pow", 1, 1e-05]]]
+
+  [[function.param]]
+  name = "labels"
+  type = "list"
+  optional = true
+  keyword = true
+  nominal = ["a", "b"]
+    [[function.param.class]]
+    name = "plain"
+    values = [["a", "b"]]
+    [[function.param.class]]
+    name = "needs quoting"
+    values = [["say \"hi\"", "back\\slash"], ["a\nb", "x:y"]]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [[1, 2]]
+
+  [[function.rule]]
+  name = "a label that is not text raises TypeError"
+  when = { labels = "not text" }
+  expect = "error:TypeError"
+
+# --- use cases: the notebooks' workflows ----------------------------------------------------
+
+[[usecase]]
+name = "micrograd_basics: build L = (a*b + c) * f, backpropagate, nudge the inputs, forward again"
+steps = [
+  { fn = "micrograd_calls:expr", args = [[2.0, -3.0, 10.0, -2.0], [["mul", 0, 1], ["add", 4, 2], ["mul", 5, 3]]] },
+  { fn = "micrograd_calls:draw", args = [[2.0, -3.0, 10.0, -2.0], [["mul", 0, 1], ["add", 4, 2], ["mul", 5, 3]]], kwargs = { labels = ["a", "b", "c", "f"] } },
+  { fn = "micrograd_calls:expr", args = [[2.006, -3.004, 9.998, -1.996], [["mul", 0, 1], ["add", 4, 2], ["mul", 5, 3]]], kwargs = { backward = 0 } },
+]
+
+[[usecase]]
+name = "micrograd_intermediate: the neuron with tanh, then with tanh written through exp"
+steps = [
+  { fn = "micrograd_calls:expr", args = [[2.0, 0.0, -3.0, 1.0, 6.881373587019543], [["mul", 0, 2], ["mul", 1, 3], ["add", 5, 6], ["add", 7, 4], ["tanh", 8]]], expect = "result" },
+  { fn = "micrograd_calls:expr", args = [[2.0, 0.0, -3.0, 1.0, 6.881373587019543], [["mul", 0, 2], ["mul", 1, 3], ["add", 5, 6], ["add", 7, 4], ["rmul_c", 2, 8], ["exp", 9], ["sub_c", 10, 1], ["add_c", 10, 1], ["div", 11, 12]]], expect = "result" },
+]
+
+[[usecase]]
+name = "micrograd_advanced: predict, then train MLP(3, [4, 4, 1]) for 20 steps"
+steps = [
+  { fn = "micrograd_calls:mlp_forward", args = [1337, 3, [4, 4, 1], [2.0, 3.0, -1.0]], expect = "result" },
+  { fn = "micrograd_calls:mlp_train", args = [1337, 3, [4, 4, 1], [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5], [0.5, 1.0, 1.0], [1.0, -1.0, -1.0]], [1.0, -1.0, -1.0, 1.0], 20], expect = "result" },
+]
+
+[[usecase]]
+name = "demo: the SVM max-margin loss with L2 and the learning-rate schedule"
+steps = [
+  { fn = "micrograd_calls:mlp_train", args = [1337, 2, [16, 16, 1], [[0.5, 0.2], [-0.8, 0.7], [1.9, 0.1], [0.1, -0.3]], [1.0, -1.0, 1.0, -1.0], 5], kwargs = { lr = 0.1, loss = "svm" }, expect = "result" },
+  { fn = "micrograd_calls:mlp_train", args = [1337, 2, [16, 16, 1], [[0.5, 0.2], [-0.8, 0.7], [1.9, 0.1], [0.1, -0.3]], [1.0, -1.0, 1.0, -1.0], 5], kwargs = { loss = "svm", alpha = 0.0001 }, expect = "result" },
+]
+
+# --- state: gradients across backward passes and training steps ---------------------------
+# A graph's gradients are its state. The wrappers are pure, so each transition's call
+# builds the graph and walks the path to its state inside that one call.
+
+[[machine]]
+name = "gradients of y = tanh(a*b) + a"
+initial = "fresh"
+states = ["fresh", "one pass", "two passes", "three passes"]
+reset = { fn = "micrograd_calls:expr", args = [[0.5, -1.5], [["mul", 0, 1], ["tanh", 2], ["add", 3, 0]]], kwargs = { backward = 0 } }
+  [[machine.transition]]
+  from = "fresh"
+  event = "backward"
+  to = "one pass"
+  call = { fn = "micrograd_calls:expr", args = [[0.5, -1.5], [["mul", 0, 1], ["tanh", 2], ["add", 3, 0]]], kwargs = { backward = 1 } }
+  [[machine.transition]]
+  from = "one pass"
+  event = "backward again (gradients add up)"
+  to = "two passes"
+  call = { fn = "micrograd_calls:expr", args = [[0.5, -1.5], [["mul", 0, 1], ["tanh", 2], ["add", 3, 0]]], kwargs = { backward = 2 } }
+  [[machine.transition]]
+  from = "two passes"
+  event = "backward a third time"
+  to = "three passes"
+  call = { fn = "micrograd_calls:expr", args = [[0.5, -1.5], [["mul", 0, 1], ["tanh", 2], ["add", 3, 0]]], kwargs = { backward = 3 } }
+
+[[machine]]
+name = "training: zeroed or accumulating gradients"
+initial = "untrained"
+states = ["untrained", "stepped, zeroed", "stepped, accumulating"]
+reset = { fn = "micrograd_calls:mlp_train", args = [1, 3, [2, 1], [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5]], [1.0, -1.0], 0] }
+  [[machine.transition]]
+  from = "untrained"
+  event = "step with zero_grad"
+  to = "stepped, zeroed"
+  call = { fn = "micrograd_calls:mlp_train", args = [1, 3, [2, 1], [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5]], [1.0, -1.0], 3] }
+  [[machine.transition]]
+  from = "untrained"
+  event = "step without zero_grad"
+  to = "stepped, accumulating"
+  call = { fn = "micrograd_calls:mlp_train", args = [1, 3, [2, 1], [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5]], [1.0, -1.0], 3], kwargs = { zero_grad = false } }
+  [[machine.transition]]
+  from = "stepped, accumulating"
+  event = "more steps without zero_grad"
+  to = "stepped, accumulating"
+  call = { fn = "micrograd_calls:mlp_train", args = [1, 3, [2, 1], [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5]], [1.0, -1.0], 6], kwargs = { zero_grad = false } }
+  [[machine.transition]]
+  from = "stepped, zeroed"
+  event = "more steps with zero_grad"
+  to = "stepped, zeroed"
+  call = { fn = "micrograd_calls:mlp_train", args = [1, 3, [2, 1], [[2.0, 3.0, -1.0], [3.0, -1.0, 0.5]], [1.0, -1.0], 6] }
+
+# --- defect history (LOG.md) and known bug classes ----------------------------------------
+
+[[pattern]]
+name = "relu returns the int 0, and int arithmetic stays exact"
+class = "bigint"
+why = "LOG.md: the first random replay differed on -relu(x) (Python's int 0 has no sign) and on powers of the int 1 made by 0**0"
+cases = [
+  { fn = "micrograd_calls:expr", args = [[-5.0], [["relu", 0], ["neg", 1]]] },
+  { fn = "micrograd_calls:draw", args = [[-5.0], [["relu", 0], ["neg", 1]]] },
+  { fn = "micrograd_calls:expr", args = [[-1.0], [["relu", 0], ["pow", 1, 0], ["add", 2, 2], ["pow", 3, 1023]]] },
+  { fn = "micrograd_calls:expr", args = [[-1.0], [["relu", 0], ["pow", 1, 0], ["add", 2, 2], ["pow", 3, 1024], ["mul_c", 4, 1.5]]] },
+]
+
+[[pattern]]
+name = "repr of a float half-way between two shortest strings"
+class = "float"
+why = "LOG.md: Rust's shortest float printing rounds a tie up, Python's repr to even (642427059382234.25)"
+cases = [
+  { fn = "micrograd_calls:expr", args = [[642427059382234.25], []] },
+  { fn = "micrograd_calls:expr", args = [[0.5], [["pow", 0, 642427059382234.25]]] },
+  { fn = "micrograd_calls:expr", args = [[1.5], [["pow", 0, 2.5e-05]]] },
+]
+
+[[pattern]]
+name = "a complex power whose size overflows raises OverflowError, not a complex number"
+class = "float"
+why = "LOG.md: (-1e300) ** 2.739 raises OverflowError in Python's complex power"
+cases = [
+  { fn = "micrograd_calls:expr", args = [[-1e300], [["pow", 0, 2.739]]] },
+  { fn = "micrograd_calls:expr", args = [[-1e10], [["pow", 0, 2.5]]] },
+]
+
+[[pattern]]
+name = "labels that span lines in DOT text"
+class = "unicode"
+why = "LOG.md: a label with a newline split the adapter's DOT lines"
+cases = [
+  { fn = "micrograd_calls:draw", args = [[1.5, 2.0], [["mul", 0, 1]]], kwargs = { labels = ["a\nb", "é中"] } },
+  { fn = "micrograd_calls:draw", args = [[1.5, 2.0], [["mul", 0, 1]]], kwargs = { labels = [" ", "٣"] } },
+]
+
+[[pattern]]
+name = "integers at the edge of 64 bits"
+class = "bigint"
+why = "an exponent or seed near the edge of i64 must keep Python's exact int rules (the edge tape covers larger ones, which TOML cannot write)"
+cases = [
+  { fn = "micrograd_calls:expr", args = [[1.0000001], [["pow", 0, 9223372036854775807]]] },
+  { fn = "micrograd_calls:expr", args = [[-1.0], [["pow", 0, -9223372036854775808]]] },
+  { fn = "micrograd_calls:neuron", args = [9223372036854775807, 2, [1.0, 2.0]] },
+]
+
+# --- white-box (qa/white_original.py runs the engine's white-box runner) ------------------
+
+[white]
+port_coverage_cmd = ["qa/port_coverage.sh", "{out}"]
+port_coverage_file = "{out}"
+port_coverage_format = "lcov"
+
+[white.reasons]
+"Code.valueClass:Value.backward#P2" = "The path where the loop over topo never runs is infeasible: build_topo(self) always appends self, so topo has at least one node."
+"Code.valueClass:Value.backward@L113:0" = "Zero iterations of the loop over topo are infeasible: topo always holds the node backward() was called on."
+"Visualize.visualizeGraph:draw_dot#P3" = "The path where the loop over nodes never runs is infeasible: trace(root) always returns root among the nodes."
+"Visualize.visualizeGraph:draw_dot#P4" = "This path runs the loop over edges without the loop over nodes, which is infeasible: an edge joins two nodes, and root is always a node."
+"Visualize.visualizeGraph:draw_dot@L23:0" = "Zero iterations of the loop over nodes are infeasible: trace(root) always returns root among the nodes."
+"Code.neuralNet:MLP.zero_grad#P2" = "zero_grad() on a network without parameters is not reachable through the wrappers, which zero gradients only while training and training needs a Value output, so at least one neuron. The package's tests call MLP(2, []).zero_grad() directly (pgmicrograd, tests/test_behaviour.py)."
+"Code.neuralNet:MLP.zero_grad@L63:0" = "Zero iterations need a network without parameters, which the wrappers never zero (see the basis path above); the package's tests cover it directly."
+
+# --- SURVIVORS: written by qa/survivors.py from qa/work/mutation.json ---
+
+[[survivor]]
+where = "src/adapter.rs:116"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "a count below i64's range is negative either way, and range() of any negative count is empty."
+
+[[survivor]]
+where = "src/adapter.rs:116"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "a count below i64's range is negative either way, and range() of any negative count is empty."
+
+[[survivor]]
+where = "src/adapter.rs:327"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "inputs as nodes or as numbers give the same products; the answer holds no input gradients."
+
+[[survivor]]
+where = "src/adapter.rs:355"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "inputs as nodes or as numbers give the same products; the answer holds no input gradients."
+
+[[survivor]]
+where = "src/adapter.rs:578"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "the unsupported answer is for a request that is not JSON or names no wrapper function; every recorded call is a wrapper call, so no replay sends one."
+
+[[survivor]]
+where = "src/bigint.rs:27"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "a capacity hint does not change the number."
+
+[[survivor]]
+where = "src/bigint.rs:72"
+change = "'32' -> '33'"
+class = "equivalent"
+why = "this is the carry loop after a row of the product, where t = out[k] + carry with out[k] still 0, so t is below 2**32 and both shifts give 0."
+
+[[survivor]]
+where = "src/bigint.rs:73"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "carry propagation past out[i + len(b)] never happens: that limb is still 0 when row i ends, so the carry stops there after one step."
+
+[[survivor]]
+where = "src/bigint.rs:82"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "a zero marked negative still prints as 0, converts to 0.0, and relu() of it is the int 0 either way."
+
+[[survivor]]
+where = "src/bigint.rs:89"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "for v = 0 the magnitude is empty, so the sign is false either way."
+
+[[survivor]]
+where = "src/bigint.rs:99"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "from_decimal is given the digits of a JSON integer literal, which are never empty or other than digits."
+
+[[survivor]]
+where = "src/bigint.rs:103"
+change = "'9' -> '8'"
+class = "equivalent"
+why = "each chunk's scale is computed from its own length, so chunks of 8 give the same number."
+
+[[survivor]]
+where = "src/bigint.rs:118"
+change = "'32' -> '31'"
+class = "equivalent"
+why = "after a chunk of at most 9 digits the carry is below 2**32, so it is pushed in one step and the shift only ends the loop."
+
+[[survivor]]
+where = "src/bigint.rs:137"
+change = "removed '!'"
+class = "unreachable"
+why = "is_positive decides relu()'s gradient for an int; every int in a graph descends from relu()'s 0, a positive one only through 0**0, whose own backward() raises ZeroDivisionError, so the call fails before the gate matters."
+
+[[survivor]]
+where = "src/bigint.rs:142"
+change = "removed '!'"
+class = "unreachable"
+why = "is_positive decides relu()'s gradient for an int; every int in a graph descends from relu()'s 0, a positive one only through 0**0, whose own backward() raises ZeroDivisionError, so the call fails before the gate matters."
+
+[[survivor]]
+where = "src/bigint.rs:173"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "for e == 0 the loop is over; the extra squaring changes only a value no longer read."
+
+[[survivor]]
+where = "src/bigint.rs:239"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:239"
+change = "'100' -> '101'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:239"
+change = "'100' -> '99'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:241"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:241"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:242"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:243"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:243"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:243"
+change = "'1023' -> '1024'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:244"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:245"
+change = "removed '!'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/bigint.rs:245"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/json.rs:79"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "no request nests 10,000 levels deep: Python's json module refuses far less."
+
+[[survivor]]
+where = "src/json.rs:103"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "the replay writes requests with Python's json.dumps, which puts a space after each comma, so skipping one more byte skips that space."
+
+[[survivor]]
+where = "src/json.rs:127"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "the depth only matters at 10,000 levels, which no request reaches."
+
+[[survivor]]
+where = "src/json.rs:131"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "the replay writes requests with Python's json.dumps, which puts a space after each comma, so skipping one more byte skips that space."
+
+[[survivor]]
+where = "src/json.rs:163"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "no request holds a number that is empty or a lone minus."
+
+[[survivor]]
+where = "src/json.rs:239"
+change = "'3' -> '2'"
+class = "unreachable"
+why = "the replay sends ASCII only; multi-byte UTF-8 reaches only cargo test's in-process replay."
+
+[[survivor]]
+where = "src/json.rs:255"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "the depth only matters at 10,000 levels, which no request reaches."
+
+[[survivor]]
+where = "src/json.rs:272"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "writing a space as \\u0020 reads back as the same string."
+
+[[survivor]]
+where = "src/nn.rs:181"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:181"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:182"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:185"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:185"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:191"
+change = "'1337' -> '1338'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:192"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:192"
+change = "'16' -> '17'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:192"
+change = "'16' -> '15'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/nn.rs:192"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/number.rs:117"
+change = "'-' -> '+'"
+class = "equivalent"
+why = "b'0' is 48, an even number, so d + 48 and d - 48 have the same parity."
+
+[[survivor]]
+where = "src/pyfloat.rs:33"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "iw is infinite in this branch, never 0."
+
+[[survivor]]
+where = "src/pyfloat.rs:41"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "iw == 0 returned 1.0 at the top, so iw > 0 and iw >= 0 agree here."
+
+[[survivor]]
+where = "src/pyfloat.rs:136"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "scientific notation is used only for exponents below -4 or above 15, never 0."
+
+[[survivor]]
+where = "src/pyfloat.rs:153"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "x is infinite in this branch, never 0."
+
+[[survivor]]
+where = "src/pyfloat.rs:173"
+change = "'7' -> '6'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyfloat.rs:175"
+change = "'-' -> '+'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyfloat.rs:175"
+change = "'324' -> '323'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyfloat.rs:200"
+change = "'-' -> '+'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyfloat.rs:200"
+change = "'320' -> '321'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyfloat.rs:200"
+change = "'320' -> '319'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyrandom.rs:20"
+change = "'32' -> '31'"
+class = "unreachable"
+why = "PyRandom::new is for Rust callers; the adapter seeds with from_decimal."
+
+[[survivor]]
+where = "src/pyrandom.rs:21"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "PyRandom::new is for Rust callers; the adapter seeds with from_decimal."
+
+[[survivor]]
+where = "src/pyrandom.rs:33"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "init_genrand writes every word of the state before it is read."
+
+[[survivor]]
+where = "src/pyrandom.rs:74"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "from_decimal is given the digits of a JSON integer literal."
+
+[[survivor]]
+where = "src/pyrandom.rs:89"
+change = "'!=' -> '=='"
+class = "equivalent"
+why = "the quotient of a number of 10 or more digits by 2**32 always starts with a zero digit, and leading zeros do not change the next division."
+
+[[survivor]]
+where = "src/pyrandom.rs:146"
+change = "'42' -> '43'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyrandom.rs:149"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/pyrandom.rs:156"
+change = "'5' -> '4'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:82"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "as above: an exponent beyond 2**63 minus one gives the same float power."
+
+[[survivor]]
+where = "src/value.rs:93"
+change = "'9' -> '8'"
+class = "equivalent"
+why = "this exponent is beyond 2**63; any finite base raised to it, or to it minus one computed wrongly, gives the same 0, 1 or overflow."
+
+[[survivor]]
+where = "src/value.rs:95"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "this exponent is beyond 2**63; minus one or not, it is the same float."
+
+[[survivor]]
+where = "src/value.rs:684"
+change = "'+' -> '-'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:684"
+change = "'+' -> '-'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:687"
+change = "'12' -> '13'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:688"
+change = "'12' -> '11'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:689"
+change = "'<' -> '<='"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:689"
+change = "'12' -> '13'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:690"
+change = "'-' -> '+'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:690"
+change = "'12' -> '13'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:690"
+change = "'12' -> '11'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/value.rs:691"
+change = "'-' -> '+'"
+class = "unreachable"
+why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+
+[[survivor]]
+where = "src/viz.rs:50"
+change = "'false' -> 'true'"
+class = "unreachable"
+why = "quote() is never given an empty string: an empty op is not drawn, and labels hold braces."
+
+[[survivor]]
+where = "src/viz.rs:91"
+change = "'&&' -> '||'"
+class = "unreachable"
+why = "no DOT name or label starts with <: names are node ids, labels start with { or an operator."
+
+[[survivor]]
+where = "src/viz.rs:91"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "no DOT name or label starts with <: names are node ids, labels start with { or an operator."
+
+[[survivor]]
+where = "src/viz.rs:91"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "no DOT name or label starts with <: names are node ids, labels start with { or an operator."
+
+[[survivor]]
+where = "src/viz.rs:114"
+change = "removed '!'"
+class = "unreachable"
+why = "edge ends are node ids and operator names, which hold no colon, so there is no port or compass part."

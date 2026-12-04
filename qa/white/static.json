@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "cargo clippy --all-targets -- -D warnings -W clippy::pedantic"
+  ],
+  "findings": [],
+  "language": "rust",
+  "tools": {
+    "clippy": "clippy 0.1.99"
+  }
+}

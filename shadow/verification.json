@@ -1,0 +1,533 @@
+{
+  "port": "micrograd-rs",
+  "upstream": {
+    "package": "micrograd",
+    "repository": "https://github.com/Pushkal-Gupta/micrograd",
+    "commit": "a0e1b7a93d08778015e2577c84dbb982d0638a95",
+    "license": "MIT",
+    "python": "3.11.4",
+    "graphviz": "0.21",
+    "suite_dataset": "make_moons(n_samples=100, noise=0.1) after np.random.seed(1337), numpy 2.5.5, scikit-learn 1.9.1"
+  },
+  "toolchain": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
+  "harness": {
+    "repo": "https://github.com/Pushkal-Gupta/pgchangeling",
+    "commit": "5def9d321e9eef44339716cb36546c8866e30711 plus uncommitted work (the qa engine) when measured"
+  },
+  "comparison": [
+    "cargo test (tests/tapes.rs) and pgchangeling replay compare two integers exactly and any other two numbers with math.isclose (relative 1e-9, absolute 1e-12); strings and booleans exactly; lists in order; objects as maps",
+    "an exception matches when the type name is the same; messages are not compared",
+    "a non-finite float is written as the string inf, -inf or nan by both sides",
+    "shadow/layouts/*.jsonl hold the calls whose answer depends on memory layout, each with every answer the original gave across nine layouts; a port's answer matches when it is one of them (cargo test only)"
+  ],
+  "layouts": [
+    {
+      "file": "shadow/layouts/edge.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 0
+    },
+    {
+      "file": "shadow/layouts/holdout.jsonl",
+      "sha256": "13f8a75f74de6ee85ccc553f424d98cc6ee886ac7c814e32b024c31953339079",
+      "calls": 3
+    },
+    {
+      "file": "shadow/layouts/long.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 0
+    },
+    {
+      "file": "shadow/layouts/random.jsonl",
+      "sha256": "641e6c72ba7cad713586c5a1dacf2e7605757bf0755d29b925248f23f6f9050b",
+      "calls": 2
+    },
+    {
+      "file": "shadow/layouts/suite.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 0
+    }
+  ],
+  "tapes": [
+    {
+      "file": "shadow/edge.jsonl",
+      "role": "edge",
+      "sha256": "6e777cad0cd44500939ac311dd2b24de39569845fd6b3f86c9a7b02186c7a9dc",
+      "calls": 1042,
+      "matched": 1042
+    },
+    {
+      "file": "shadow/holdout.jsonl",
+      "role": "holdout",
+      "sha256": "92f7170ac9b23f373e50108d7097f89eec5bd388507b38dc42e60e9f14cacf66",
+      "calls": 19997,
+      "matched": 19997
+    },
+    {
+      "file": "shadow/long/demo.jsonl",
+      "role": "suite",
+      "sha256": "66965024659353c8cb06ac9e2f1115329a7fb3543a7e68158a94d80007249ad4",
+      "calls": 1,
+      "matched": 1
+    },
+    {
+      "file": "shadow/random.jsonl",
+      "role": "random",
+      "sha256": "f8c5ebbbc264d76ae848868f749acbab8b9c229ebe4ccacc9478aa88ba2024fa",
+      "calls": 9998,
+      "matched": 9998
+    },
+    {
+      "file": "shadow/suite.jsonl",
+      "role": "suite",
+      "sha256": "333ce91ed299b33ed9c6d878f55c1520056212266ec4e38e42c5e314b3ad566a",
+      "calls": 232,
+      "matched": 232
+    }
+  ],
+  "coverage": {
+    "tool": "coverage.py 7.18.0 --branch",
+    "scope": [
+      "Code.neuralNet",
+      "Code.valueClass",
+      "Visualize.visualizeGraph"
+    ],
+    "lines": [
+      147,
+      147
+    ],
+    "branches": [
+      24,
+      24
+    ],
+    "by_tape": {
+      "edge": {
+        "lines": [
+          146,
+          147
+        ],
+        "branches": [
+          24,
+          24
+        ]
+      },
+      "holdout": {
+        "lines": [
+          147,
+          147
+        ],
+        "branches": [
+          24,
+          24
+        ]
+      },
+      "suite": {
+        "lines": [
+          145,
+          147
+        ],
+        "branches": [
+          24,
+          24
+        ]
+      },
+      "random": {
+        "lines": [
+          147,
+          147
+        ],
+        "branches": [
+          24,
+          24
+        ]
+      }
+    }
+  },
+  "mutation": {
+    "tool": "pgchangeling mutate",
+    "driven_by": "tape replay only",
+    "mutants": 300,
+    "killed": 203,
+    "survived": 89,
+    "unviable": 2,
+    "timeout": 6,
+    "score": 0.6952,
+    "by_tape": {
+      "shadow/edge.jsonl": 205,
+      "shadow/holdout.jsonl": 154,
+      "shadow/random.jsonl": 153,
+      "shadow/suite.jsonl": 134
+    },
+    "operators": [
+      "arithmetic",
+      "boolean",
+      "integer",
+      "logical",
+      "not",
+      "relational"
+    ],
+    "survivors": [
+      {
+        "where": "src/adapter.rs:116",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/adapter.rs:116",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/adapter.rs:129",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "src/adapter.rs:130",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/adapter.rs:130",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/adapter.rs:130",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/adapter.rs:131",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/adapter.rs:327",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "src/adapter.rs:355",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "src/adapter.rs:453",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/adapter.rs:578",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "src/bigint.rs:27",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/bigint.rs:72",
+        "change": "'32' -> '33'"
+      },
+      {
+        "where": "src/bigint.rs:73",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/bigint.rs:82",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "src/bigint.rs:89",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "src/bigint.rs:99",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "src/bigint.rs:103",
+        "change": "'9' -> '8'"
+      },
+      {
+        "where": "src/bigint.rs:118",
+        "change": "'32' -> '31'"
+      },
+      {
+        "where": "src/bigint.rs:137",
+        "change": "removed '!'"
+      },
+      {
+        "where": "src/bigint.rs:142",
+        "change": "removed '!'"
+      },
+      {
+        "where": "src/bigint.rs:173",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/bigint.rs:239",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "src/bigint.rs:239",
+        "change": "'100' -> '101'"
+      },
+      {
+        "where": "src/bigint.rs:239",
+        "change": "'100' -> '99'"
+      },
+      {
+        "where": "src/bigint.rs:241",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/bigint.rs:241",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/bigint.rs:242",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "src/bigint.rs:243",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "src/bigint.rs:243",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "src/bigint.rs:243",
+        "change": "'1023' -> '1024'"
+      },
+      {
+        "where": "src/bigint.rs:244",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/bigint.rs:245",
+        "change": "removed '!'"
+      },
+      {
+        "where": "src/bigint.rs:245",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "src/json.rs:79",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/json.rs:103",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/json.rs:127",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/json.rs:131",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/json.rs:163",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "src/json.rs:239",
+        "change": "'3' -> '2'"
+      },
+      {
+        "where": "src/json.rs:255",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "src/json.rs:272",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "src/nn.rs:181",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/nn.rs:181",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/nn.rs:182",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "src/nn.rs:185",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "src/nn.rs:185",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "src/nn.rs:191",
+        "change": "'1337' -> '1338'"
+      },
+      {
+        "where": "src/nn.rs:192",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "src/nn.rs:192",
+        "change": "'16' -> '17'"
+      },
+      {
+        "where": "src/nn.rs:192",
+        "change": "'16' -> '15'"
+      },
+      {
+        "where": "src/nn.rs:192",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "src/number.rs:117",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "src/pyfloat.rs:33",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/pyfloat.rs:41",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/pyfloat.rs:136",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "src/pyfloat.rs:153",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/pyfloat.rs:173",
+        "change": "'7' -> '6'"
+      },
+      {
+        "where": "src/pyfloat.rs:175",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "src/pyfloat.rs:175",
+        "change": "'324' -> '323'"
+      },
+      {
+        "where": "src/pyfloat.rs:200",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "src/pyfloat.rs:200",
+        "change": "'320' -> '321'"
+      },
+      {
+        "where": "src/pyfloat.rs:200",
+        "change": "'320' -> '319'"
+      },
+      {
+        "where": "src/pyrandom.rs:20",
+        "change": "'32' -> '31'"
+      },
+      {
+        "where": "src/pyrandom.rs:21",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "src/pyrandom.rs:33",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "src/pyrandom.rs:74",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "src/pyrandom.rs:89",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "src/pyrandom.rs:146",
+        "change": "'42' -> '43'"
+      },
+      {
+        "where": "src/pyrandom.rs:149",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "src/pyrandom.rs:156",
+        "change": "'5' -> '4'"
+      },
+      {
+        "where": "src/value.rs:82",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/value.rs:93",
+        "change": "'9' -> '8'"
+      },
+      {
+        "where": "src/value.rs:95",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "src/value.rs:684",
+        "change": "'+' -> '-'"
+      },
+      {
+        "where": "src/value.rs:684",
+        "change": "'+' -> '-'"
+      },
+      {
+        "where": "src/value.rs:687",
+        "change": "'12' -> '13'"
+      },
+      {
+        "where": "src/value.rs:688",
+        "change": "'12' -> '11'"
+      },
+      {
+        "where": "src/value.rs:689",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "src/value.rs:689",
+        "change": "'12' -> '13'"
+      },
+      {
+        "where": "src/value.rs:690",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "src/value.rs:690",
+        "change": "'12' -> '13'"
+      },
+      {
+        "where": "src/value.rs:690",
+        "change": "'12' -> '11'"
+      },
+      {
+        "where": "src/value.rs:691",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "src/viz.rs:50",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "src/viz.rs:91",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "src/viz.rs:91",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "src/viz.rs:91",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "src/viz.rs:114",
+        "change": "removed '!'"
+      }
+    ],
+    "sampled": {
+      "from": 796,
+      "taken": 300,
+      "seed": 1
+    }
+  },
+  "verified": "2026-12-03"
+}

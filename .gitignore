@@ -1,0 +1,5 @@
+/target
+__pycache__/
+*.profraw
+*.profdata
+/qa/work/

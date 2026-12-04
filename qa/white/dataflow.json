@@ -1,0 +1,1530 @@
+{
+  "defs": [
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:_children@entry",
+      "var": "_children"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:_op@entry",
+      "var": "_op"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:data@entry",
+      "var": "data"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:label@entry",
+      "var": "label"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__repr__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "L19",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:otherVar@L19",
+      "var": "otherVar"
+    },
+    {
+      "def": "L20",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:output@L20",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__radd__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__radd__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__neg__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__sub__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__sub__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__rsub__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__rsub__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "L42",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:otherVar@L42",
+      "var": "otherVar"
+    },
+    {
+      "def": "L43",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:output@L43",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__rmul__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__rmul__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__truediv__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__truediv__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__rtruediv__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__rtruediv__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L64",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:output@L64",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L63",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:t@L63",
+      "var": "t"
+    },
+    {
+      "def": "L62",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:x@L62",
+      "var": "x"
+    },
+    {
+      "def": "L73",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.relu:out@L73",
+      "var": "out"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.relu:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L83",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:output@L83",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L82",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:x@L82",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:otherVar@entry",
+      "var": "otherVar"
+    },
+    {
+      "def": "L93",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:output@L93",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L113",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:node@L113",
+      "var": "node"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L103",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:topo@L103",
+      "var": "topo"
+    },
+    {
+      "def": "L104",
+      "has_use": false,
+      "hit": false,
+      "id": "Code.valueClass:Value.backward:visited@L104",
+      "var": "visited"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__init__:nin@entry",
+      "var": "nin"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__init__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L14",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:act@L14",
+      "var": "act"
+    },
+    {
+      "def": "L15",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:output@L15",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:x@entry",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.parameters:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__init__:nin@entry",
+      "var": "nin"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__init__:nout@entry",
+      "var": "nout"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__init__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L29",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__call__:outputs@L29",
+      "var": "outputs"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__call__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__call__:x@entry",
+      "var": "x"
+    },
+    {
+      "def": "L34",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:neuron@L34",
+      "var": "neuron"
+    },
+    {
+      "def": "L33",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:params@L33",
+      "var": "params"
+    },
+    {
+      "def": "L35",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:ps@L35",
+      "var": "ps"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:nin@entry",
+      "var": "nin"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:nouts@entry",
+      "var": "nouts"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L43",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:sz@L43",
+      "var": "sz"
+    },
+    {
+      "def": "L50",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:layer@L50",
+      "var": "layer"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:x@entry",
+      "var": "x"
+    },
+    {
+      "def": "L51",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:x@L51",
+      "var": "x"
+    },
+    {
+      "def": "L56",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:layer@L56",
+      "var": "layer"
+    },
+    {
+      "def": "L55",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:params@L55",
+      "var": "params"
+    },
+    {
+      "def": "L57",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:ps@L57",
+      "var": "ps"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L63",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.zero_grad:p@L63",
+      "var": "p"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Code.neuralNet:MLP.zero_grad:self@entry",
+      "var": "self"
+    },
+    {
+      "def": "L9",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:trace:edges@L9",
+      "var": "edges"
+    },
+    {
+      "def": "L9",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:trace:nodes@L9",
+      "var": "nodes"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:trace:root@entry",
+      "var": "root"
+    },
+    {
+      "def": "L20",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:dot@L20",
+      "var": "dot"
+    },
+    {
+      "def": "L22",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:edges@L22",
+      "var": "edges"
+    },
+    {
+      "def": "L23",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23",
+      "var": "n"
+    },
+    {
+      "def": "L33",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n1@L33",
+      "var": "n1"
+    },
+    {
+      "def": "L33",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n2@L33",
+      "var": "n2"
+    },
+    {
+      "def": "L22",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:nodes@L22",
+      "var": "nodes"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:root@entry",
+      "var": "root"
+    },
+    {
+      "def": "L24",
+      "has_use": true,
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:uid@L24",
+      "var": "uid"
+    }
+  ],
+  "pairs": [
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:_children@entry->L9",
+      "kind": "c-use",
+      "use": "L9",
+      "var": "_children"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:_op@entry->L10",
+      "kind": "c-use",
+      "use": "L10",
+      "var": "_op"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:data@entry->L6",
+      "kind": "c-use",
+      "use": "L6",
+      "var": "data"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:label@entry->L11",
+      "kind": "c-use",
+      "use": "L11",
+      "var": "label"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry->L11",
+      "kind": "c-use",
+      "use": "L11",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry->L10",
+      "kind": "c-use",
+      "use": "L10",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry->L9",
+      "kind": "c-use",
+      "use": "L9",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry->L8",
+      "kind": "c-use",
+      "use": "L8",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry->L7",
+      "kind": "c-use",
+      "use": "L7",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__init__:self@entry->L6",
+      "kind": "c-use",
+      "use": "L6",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__repr__:self@entry->L14",
+      "kind": "c-use",
+      "use": "L14",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:otherVar@entry->L19",
+      "kind": "c-use",
+      "use": "L19",
+      "var": "otherVar"
+    },
+    {
+      "def": "L19",
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:otherVar@L19->L20",
+      "kind": "c-use",
+      "use": "L20",
+      "var": "otherVar"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:output@L20->L27",
+      "kind": "c-use",
+      "use": "L27",
+      "var": "output"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:output@L20->L25",
+      "kind": "c-use",
+      "use": "L25",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__add__:self@entry->L20",
+      "kind": "c-use",
+      "use": "L20",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__radd__:otherVar@entry->L30",
+      "kind": "c-use",
+      "use": "L30",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__radd__:self@entry->L30",
+      "kind": "c-use",
+      "use": "L30",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__neg__:self@entry->L33",
+      "kind": "c-use",
+      "use": "L33",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__sub__:otherVar@entry->L36",
+      "kind": "c-use",
+      "use": "L36",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__sub__:self@entry->L36",
+      "kind": "c-use",
+      "use": "L36",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__rsub__:otherVar@entry->L39",
+      "kind": "c-use",
+      "use": "L39",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__rsub__:self@entry->L39",
+      "kind": "c-use",
+      "use": "L39",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:otherVar@entry->L42",
+      "kind": "c-use",
+      "use": "L42",
+      "var": "otherVar"
+    },
+    {
+      "def": "L42",
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:otherVar@L42->L43",
+      "kind": "c-use",
+      "use": "L43",
+      "var": "otherVar"
+    },
+    {
+      "def": "L43",
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:output@L43->L50",
+      "kind": "c-use",
+      "use": "L50",
+      "var": "output"
+    },
+    {
+      "def": "L43",
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:output@L43->L48",
+      "kind": "c-use",
+      "use": "L48",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__mul__:self@entry->L43",
+      "kind": "c-use",
+      "use": "L43",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__rmul__:otherVar@entry->L53",
+      "kind": "c-use",
+      "use": "L53",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__rmul__:self@entry->L53",
+      "kind": "c-use",
+      "use": "L53",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__truediv__:otherVar@entry->L56",
+      "kind": "c-use",
+      "use": "L56",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__truediv__:self@entry->L56",
+      "kind": "c-use",
+      "use": "L56",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__rtruediv__:otherVar@entry->L59",
+      "kind": "c-use",
+      "use": "L59",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__rtruediv__:self@entry->L59",
+      "kind": "c-use",
+      "use": "L59",
+      "var": "self"
+    },
+    {
+      "def": "L64",
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:output@L64->L70",
+      "kind": "c-use",
+      "use": "L70",
+      "var": "output"
+    },
+    {
+      "def": "L64",
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:output@L64->L68",
+      "kind": "c-use",
+      "use": "L68",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:self@entry->L64",
+      "kind": "c-use",
+      "use": "L64",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:self@entry->L62",
+      "kind": "c-use",
+      "use": "L62",
+      "var": "self"
+    },
+    {
+      "def": "L63",
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:t@L63->L64",
+      "kind": "c-use",
+      "use": "L64",
+      "var": "t"
+    },
+    {
+      "def": "L62",
+      "hit": true,
+      "id": "Code.valueClass:Value.tanh:x@L62->L63",
+      "kind": "c-use",
+      "use": "L63",
+      "var": "x"
+    },
+    {
+      "def": "L73",
+      "hit": true,
+      "id": "Code.valueClass:Value.relu:out@L73->L79",
+      "kind": "c-use",
+      "use": "L79",
+      "var": "out"
+    },
+    {
+      "def": "L73",
+      "hit": true,
+      "id": "Code.valueClass:Value.relu:out@L73->L77",
+      "kind": "c-use",
+      "use": "L77",
+      "var": "out"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.relu:self@entry->L73",
+      "kind": "c-use",
+      "use": "L73",
+      "var": "self"
+    },
+    {
+      "def": "L83",
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:output@L83->L89",
+      "kind": "c-use",
+      "use": "L89",
+      "var": "output"
+    },
+    {
+      "def": "L83",
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:output@L83->L87",
+      "kind": "c-use",
+      "use": "L87",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:self@entry->L83",
+      "kind": "c-use",
+      "use": "L83",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:self@entry->L82",
+      "kind": "c-use",
+      "use": "L82",
+      "var": "self"
+    },
+    {
+      "def": "L82",
+      "hit": true,
+      "id": "Code.valueClass:Value.exp:x@L82->L83",
+      "kind": "c-use",
+      "use": "L83",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:otherVar@entry->L93",
+      "kind": "c-use",
+      "use": "L93",
+      "var": "otherVar"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:otherVar@entry->L92",
+      "kind": "c-use",
+      "use": "L92",
+      "var": "otherVar"
+    },
+    {
+      "def": "L93",
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:output@L93->L99",
+      "kind": "c-use",
+      "use": "L99",
+      "var": "output"
+    },
+    {
+      "def": "L93",
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:output@L93->L97",
+      "kind": "c-use",
+      "use": "L97",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.__pow__:self@entry->L93",
+      "kind": "c-use",
+      "use": "L93",
+      "var": "self"
+    },
+    {
+      "def": "L113",
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:node@L113->L114",
+      "kind": "c-use",
+      "use": "L114",
+      "var": "node"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:self@entry->L111",
+      "kind": "c-use",
+      "use": "L111",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:self@entry->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "self"
+    },
+    {
+      "def": "L103",
+      "hit": true,
+      "id": "Code.valueClass:Value.backward:topo@L103->L113",
+      "kind": "c-use",
+      "use": "L113",
+      "var": "topo"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__init__:nin@entry->L7",
+      "kind": "c-use",
+      "use": "L7",
+      "var": "nin"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__init__:self@entry->L10",
+      "kind": "c-use",
+      "use": "L10",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__init__:self@entry->L7",
+      "kind": "c-use",
+      "use": "L7",
+      "var": "self"
+    },
+    {
+      "def": "L14",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:act@L14->L15",
+      "kind": "c-use",
+      "use": "L15",
+      "var": "act"
+    },
+    {
+      "def": "L15",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:output@L15->L16",
+      "kind": "c-use",
+      "use": "L16",
+      "var": "output"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:self@entry->L14",
+      "kind": "c-use",
+      "use": "L14",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.__call__:x@entry->L14",
+      "kind": "c-use",
+      "use": "L14",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Neuron.parameters:self@entry->L19",
+      "kind": "c-use",
+      "use": "L19",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__init__:nin@entry->L25",
+      "kind": "c-use",
+      "use": "L25",
+      "var": "nin"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__init__:nout@entry->L25",
+      "kind": "c-use",
+      "use": "L25",
+      "var": "nout"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__init__:self@entry->L25",
+      "kind": "c-use",
+      "use": "L25",
+      "var": "self"
+    },
+    {
+      "def": "L29",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__call__:outputs@L29->L30",
+      "kind": "c-use",
+      "use": "L30",
+      "var": "outputs"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__call__:self@entry->L29",
+      "kind": "c-use",
+      "use": "L29",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.__call__:x@entry->L29",
+      "kind": "c-use",
+      "use": "L29",
+      "var": "x"
+    },
+    {
+      "def": "L34",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:neuron@L34->L35",
+      "kind": "c-use",
+      "use": "L35",
+      "var": "neuron"
+    },
+    {
+      "def": "L33",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:params@L33->L37",
+      "kind": "c-use",
+      "use": "L37",
+      "var": "params"
+    },
+    {
+      "def": "L33",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:params@L33->L36",
+      "kind": "c-use",
+      "use": "L36",
+      "var": "params"
+    },
+    {
+      "def": "L35",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:ps@L35->L36",
+      "kind": "c-use",
+      "use": "L36",
+      "var": "ps"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:Layer.parameters:self@entry->L34",
+      "kind": "c-use",
+      "use": "L34",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:nin@entry->L43",
+      "kind": "c-use",
+      "use": "L43",
+      "var": "nin"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:nouts@entry->L46",
+      "kind": "c-use",
+      "use": "L46",
+      "var": "nouts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:nouts@entry->L43",
+      "kind": "c-use",
+      "use": "L43",
+      "var": "nouts"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:self@entry->L46",
+      "kind": "c-use",
+      "use": "L46",
+      "var": "self"
+    },
+    {
+      "def": "L43",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__init__:sz@L43->L46",
+      "kind": "c-use",
+      "use": "L46",
+      "var": "sz"
+    },
+    {
+      "def": "L50",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:layer@L50->L51",
+      "kind": "c-use",
+      "use": "L51",
+      "var": "layer"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:self@entry->L50",
+      "kind": "c-use",
+      "use": "L50",
+      "var": "self"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:x@entry->L52",
+      "kind": "c-use",
+      "use": "L52",
+      "var": "x"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:x@entry->L51",
+      "kind": "c-use",
+      "use": "L51",
+      "var": "x"
+    },
+    {
+      "def": "L51",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:x@L51->L52",
+      "kind": "c-use",
+      "use": "L52",
+      "var": "x"
+    },
+    {
+      "def": "L51",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.__call__:x@L51->L51",
+      "kind": "c-use",
+      "use": "L51",
+      "var": "x"
+    },
+    {
+      "def": "L56",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:layer@L56->L57",
+      "kind": "c-use",
+      "use": "L57",
+      "var": "layer"
+    },
+    {
+      "def": "L55",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:params@L55->L59",
+      "kind": "c-use",
+      "use": "L59",
+      "var": "params"
+    },
+    {
+      "def": "L55",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:params@L55->L58",
+      "kind": "c-use",
+      "use": "L58",
+      "var": "params"
+    },
+    {
+      "def": "L57",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:ps@L57->L58",
+      "kind": "c-use",
+      "use": "L58",
+      "var": "ps"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.parameters:self@entry->L56",
+      "kind": "c-use",
+      "use": "L56",
+      "var": "self"
+    },
+    {
+      "def": "L63",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.zero_grad:p@L63->L64",
+      "kind": "c-use",
+      "use": "L64",
+      "var": "p"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Code.neuralNet:MLP.zero_grad:self@entry->L63",
+      "kind": "c-use",
+      "use": "L63",
+      "var": "self"
+    },
+    {
+      "def": "L9",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:trace:edges@L9->L17",
+      "kind": "c-use",
+      "use": "L17",
+      "var": "edges"
+    },
+    {
+      "def": "L9",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:trace:nodes@L9->L17",
+      "kind": "c-use",
+      "use": "L17",
+      "var": "nodes"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:trace:root@entry->L16",
+      "kind": "c-use",
+      "use": "L16",
+      "var": "root"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:dot@L20->L37",
+      "kind": "c-use",
+      "use": "L37",
+      "var": "dot"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:dot@L20->L35",
+      "kind": "c-use",
+      "use": "L35",
+      "var": "dot"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:dot@L20->L31",
+      "kind": "c-use",
+      "use": "L31",
+      "var": "dot"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:dot@L20->L29",
+      "kind": "c-use",
+      "use": "L29",
+      "var": "dot"
+    },
+    {
+      "def": "L20",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:dot@L20->L26",
+      "kind": "c-use",
+      "use": "L26",
+      "var": "dot"
+    },
+    {
+      "def": "L22",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:edges@L22->L33",
+      "kind": "c-use",
+      "use": "L33",
+      "var": "edges"
+    },
+    {
+      "def": "L23",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23->L27->L23",
+      "kind": "p-use",
+      "use": "L27->L23",
+      "var": "n"
+    },
+    {
+      "def": "L23",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23->L27->L29",
+      "kind": "p-use",
+      "use": "L27->L29",
+      "var": "n"
+    },
+    {
+      "def": "L23",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23->L31",
+      "kind": "c-use",
+      "use": "L31",
+      "var": "n"
+    },
+    {
+      "def": "L23",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23->L29",
+      "kind": "c-use",
+      "use": "L29",
+      "var": "n"
+    },
+    {
+      "def": "L23",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23->L26",
+      "kind": "c-use",
+      "use": "L26",
+      "var": "n"
+    },
+    {
+      "def": "L23",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n@L23->L24",
+      "kind": "c-use",
+      "use": "L24",
+      "var": "n"
+    },
+    {
+      "def": "L33",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n1@L33->L35",
+      "kind": "c-use",
+      "use": "L35",
+      "var": "n1"
+    },
+    {
+      "def": "L33",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:n2@L33->L35",
+      "kind": "c-use",
+      "use": "L35",
+      "var": "n2"
+    },
+    {
+      "def": "L22",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:nodes@L22->L23",
+      "kind": "c-use",
+      "use": "L23",
+      "var": "nodes"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:root@entry->L22",
+      "kind": "c-use",
+      "use": "L22",
+      "var": "root"
+    },
+    {
+      "def": "L24",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:uid@L24->L31",
+      "kind": "c-use",
+      "use": "L31",
+      "var": "uid"
+    },
+    {
+      "def": "L24",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:uid@L24->L29",
+      "kind": "c-use",
+      "use": "L29",
+      "var": "uid"
+    },
+    {
+      "def": "L24",
+      "hit": true,
+      "id": "Visualize.visualizeGraph:draw_dot:uid@L24->L26",
+      "kind": "c-use",
+      "use": "L26",
+      "var": "uid"
+    }
+  ],
+  "unreached": []
+}

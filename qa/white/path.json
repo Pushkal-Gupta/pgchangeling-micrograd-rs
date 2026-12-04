@@ -1,0 +1,434 @@
+{
+  "functions": [
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L6 -> L7 -> L8 -> L9 -> L10 -> L11 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 5546835,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L14 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 15176,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__repr__",
+      "unmapped_calls": 1
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L19 -> L20 -> L22 -> L25 -> L27 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1400685,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__add__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L30 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 25979,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__radd__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L33 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 44227,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__neg__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L36 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 43355,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__sub__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L39 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 5512,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__rsub__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L42 -> L43 -> L45 -> L48 -> L50 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1081360,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__mul__",
+      "unmapped_calls": 2
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L53 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 14350,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__rmul__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L56 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 30186,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__truediv__",
+      "unmapped_calls": 2375
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L59 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 5516,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__rtruediv__",
+      "unmapped_calls": 467
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L62 -> L63 -> L64 -> L66 -> L68 -> L70 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 189896,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.tanh",
+      "unmapped_calls": 774
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L73 -> L75 -> L77 -> L79 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 20927,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.relu",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L82 -> L83 -> L85 -> L87 -> L89 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 13812,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.exp",
+      "unmapped_calls": 439
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L92 -> L93 -> L95 -> L97 -> L99 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 65690,
+      "complexity": 1,
+      "target": "Code.valueClass:Value.__pow__",
+      "unmapped_calls": 3486
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L102 -> L103 -> L104 -> L105 -> L111 -> L113 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L102 -> L103 -> L104 -> L105 -> L111 -> L113 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 26079,
+      "complexity": 2,
+      "target": "Code.valueClass:Value.backward",
+      "unmapped_calls": 424
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L7 -> L10 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 36482,
+      "complexity": 1,
+      "target": "Code.neuralNet:Neuron.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L14 -> L15 -> L16 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 172457,
+      "complexity": 1,
+      "target": "Code.neuralNet:Neuron.__call__",
+      "unmapped_calls": 1026
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L19 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 94815,
+      "complexity": 1,
+      "target": "Code.neuralNet:Neuron.parameters",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L25 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 14455,
+      "complexity": 1,
+      "target": "Code.neuralNet:Layer.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L29 -> L30 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 52033,
+      "complexity": 1,
+      "target": "Code.neuralNet:Layer.__call__",
+      "unmapped_calls": 1020
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L33 -> L34 -> L37 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L33 -> L34 -> L37 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 40176,
+      "complexity": 2,
+      "target": "Code.neuralNet:Layer.parameters",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L43 -> L46 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 5655,
+      "complexity": 1,
+      "target": "Code.neuralNet:MLP.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L50 -> L52 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L50 -> L52 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 23774,
+      "complexity": 2,
+      "target": "Code.neuralNet:MLP.__call__",
+      "unmapped_calls": 1015
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L55 -> L56 -> L59 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L55 -> L56 -> L59 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 19055,
+      "complexity": 2,
+      "target": "Code.neuralNet:MLP.parameters",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L63 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L63 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 5153,
+      "complexity": 2,
+      "target": "Code.neuralNet:MLP.zero_grad",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L9 -> L10 -> L16 -> L17 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1837,
+      "complexity": 1,
+      "target": "Visualize.visualizeGraph:trace",
+      "unmapped_calls": 3
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L20 -> L22 -> L23 -> L33 -> L37 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L20 -> L22 -> L23 -> L33 -> L37 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L20 -> L22 -> L23 -> L33 -> L37 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L20 -> L22 -> L23 -> L33 -> L35 -> L33 -> L37 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 920,
+      "complexity": 4,
+      "target": "Visualize.visualizeGraph:draw_dot",
+      "unmapped_calls": 3
+    }
+  ],
+  "unreached": [
+    {
+      "id": "Code.valueClass:Value.backward#P2",
+      "path": "entry -> L102 -> L103 -> L104 -> L105 -> L111 -> L113 -> exit",
+      "reason": "The path where the loop over topo never runs is infeasible: build_topo(self) always appends self, so topo has at least one node.",
+      "target": "Code.valueClass:Value.backward"
+    },
+    {
+      "id": "Code.neuralNet:MLP.zero_grad#P2",
+      "path": "entry -> L63 -> exit",
+      "reason": "zero_grad() on a network without parameters is not reachable through the wrappers, which zero gradients only while training and training needs a Value output, so at least one neuron. The package's tests call MLP(2, []).zero_grad() directly (pgmicrograd, tests/test_behaviour.py).",
+      "target": "Code.neuralNet:MLP.zero_grad"
+    },
+    {
+      "id": "Visualize.visualizeGraph:draw_dot#P3",
+      "path": "entry -> L20 -> L22 -> L23 -> L33 -> L37 -> exit",
+      "reason": "The path where the loop over nodes never runs is infeasible: trace(root) always returns root among the nodes.",
+      "target": "Visualize.visualizeGraph:draw_dot"
+    },
+    {
+      "id": "Visualize.visualizeGraph:draw_dot#P4",
+      "path": "entry -> L20 -> L22 -> L23 -> L33 -> L35 -> L33 -> L37 -> exit",
+      "reason": "This path runs the loop over edges without the loop over nodes, which is infeasible: an edge joins two nodes, and root is always a node.",
+      "target": "Visualize.visualizeGraph:draw_dot"
+    }
+  ]
+}
