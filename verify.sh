@@ -8,11 +8,14 @@
 #                        a0e1b7a) in a fresh environment, and require every call to
 #                        answer as the tape in shadow/ says (within
 #                        the replay tolerance; see README, "Answers that depend on memory
-#                        layout"), then print the original's coverage
+#                        layout"), then print the original's coverage, then run the
+#                        release gate's fresh-input stage (qa/fresh_spec.py) on Python
+#                        3.11.4 and require it to pass
 #
 # The quick check needs cargo and python3. --full also needs uv, git and network access.
 # It installs the recorder named by PGCHANGELING_SPEC (default: the pgchangeling checkout
-# next to this repository; `pgchangeling==0.3.0` from PyPI works too).
+# next to this repository). `pgchangeling==0.3.0` from PyPI records the tapes but has no
+# fresh stage, so that last step needs the checkout.
 set -eu
 cd "$(dirname "$0")"
 here=$(pwd)
@@ -42,7 +45,7 @@ rm -rf "$work"
 mkdir -p "$work/alt"
 git -c advice.detachedHead=false clone -q https://github.com/Pushkal-Gupta/micrograd "$work/micrograd"
 git -C "$work/micrograd" checkout -q a0e1b7a93d08778015e2577c84dbb982d0638a95
-uv venv -q --python 3.11 "$work/venv"
+uv venv -q --python 3.11.4 "$work/venv"
 py="$work/venv/bin/python"
 uv pip install -q --python "$py" coverage==7.18.0 graphviz==0.21 "$recorder"
 export MICROGRAD_SRC="$work/micrograd"
@@ -84,3 +87,9 @@ for t in ("suite", "random", "edge", "holdout"):
     r = json.load(open(f"{sys.argv[1]}/{t}.coverage.json"))
     print(f"{t}: lines {r['lines'][0]} of {r['lines'][1]}, branches {r['branches'][0]} of {r['branches'][1]}")
 PY
+
+# The fresh-input stage: calls no tape holds, recorded from the original through the
+# Recorder at the tapes' depth (CALLER_FRAMES = 1 in the spec), a new seed each run.
+cargo build --release --quiet --bin pgchangeling-adapter
+"$work/venv/bin/pgchangeling" fresh qa/fresh_spec.py --out "$work/fresh.json" \
+    -- target/release/pgchangeling-adapter

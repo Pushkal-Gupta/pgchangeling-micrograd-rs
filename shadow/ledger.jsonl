@@ -4,3 +4,4 @@
 {"date": "2026-12-10", "event": "gate", "port": "micrograd-rs", "version": "0.1.1", "allowed": false, "stages": {"manifest": "fail", "fresh differential": "fail", "blind review": "fail", "API coverage": "fail", "README check": "fail"}}
 {"date": "2026-12-10", "event": "gate", "port": "micrograd-rs", "version": "0.1.1", "allowed": false, "stages": {"manifest": "fail", "fresh differential": "fail", "blind review": "pass", "API coverage": "pass", "README check": "fail"}}
 {"date": "2026-12-10", "event": "gate", "port": "micrograd-rs", "version": "0.1.1", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}
+{"date": "2026-12-10", "event": "gate", "port": "micrograd-rs", "version": "0.1.1", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}

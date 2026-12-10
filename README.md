@@ -288,19 +288,22 @@ None is called by name because every tape calls the six wrappers in
 
 `pgchangeling release-check` gates a release on five stages: the manifest, the
 fresh-input stage, a blind review of every mutation survivor, the API report and a check
-of this README. `qa/fresh.sh` runs the fresh-input stage on Python 3.11.4: random calls of
-every wrapper from a seed chosen at run time, written from micrograd's documentation by a
-separate spec (pgchangeling's `examples/fresh/micrograd.py`), plus the shared probes.
+of this README. The fresh-input stage runs on Python 3.11.4 from this port's own spec,
+`qa/fresh_spec.py`: random calls of every wrapper from a seed chosen at run time, written
+from micrograd's documentation, plus the shared probes.
 
-Its one disagreement group comes from the check itself, not the port. The stage calls `expr` directly,
-one frame shallower than the Recorder that recorded every tape, so a graph one level from
-the recursion limit can return a result there and raise `RecursionError` under the
-Recorder. On seed 142087905046488 the stage found 6 such calls (994 to 996 ops). Recorded
-through the Recorder (`fuzz/record.py`) under ten layouts, the original raised
-`RecursionError` on all 6, as the port does, and the port agreed with that recording on
-all 228 calls of 900 ops or more. `qa/fresh-explain.json` accepts the group, and
-`qa/fresh_check.py` records every call the stage shows for it through the Recorder again,
-on each run, and fails unless the original then gives the port's answer.
+```sh
+MICROGRAD_SRC=/path/to/micrograd pgchangeling fresh qa/fresh_spec.py \
+    --out shadow/fresh.json -- target/release/pgchangeling-adapter
+```
+
+The stage records each call from the original through the Recorder, as every tape was, and
+one frame below a script's top level (`CALLER_FRAMES = 1`), because `fuzz/record.py` calls
+each wrapper from its `main()`. Near the recursion limit that frame decides the answer. With
+no explanation file, the stage agreed on 12,827 of 12,827 calls at each of three seeds on
+2026-12-10, among them 142087905046488, which had left 6 calls near the limit when the
+stage called each wrapper directly.
+`./verify.sh --full` runs the stage too.
 
 The blind review (`shadow/review.json`) rebuilt each of the 42 survivors of run 6: no
 probe, spelling or unit test told any of them apart, and every reason in `qa/spec.toml`

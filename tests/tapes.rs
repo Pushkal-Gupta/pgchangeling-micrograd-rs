@@ -143,7 +143,9 @@ fn every_tape_matches() {
         println!("no shadow/ directory: the tapes are in the git repository");
         return;
     }
+    // shadow/ledger.jsonl is the release gate's ledger, not a tape.
     let mut tapes = jsonl_in(&dir);
+    tapes.retain(|p| p.file_name() != Some(std::ffi::OsStr::new("ledger.jsonl")));
     tapes.extend(jsonl_in(&dir.join("layouts")));
     tapes.extend(jsonl_in(&dir.join("long")));
     tapes.extend(jsonl_in(&dir.join("qa")));
