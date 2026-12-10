@@ -181,6 +181,8 @@ struct Node {
     /// for the others, none for a leaf.
     args: Vec<Value>,
     label: String,
+    /// Nodes on the longest path from here down to a leaf, this one included.
+    height: usize,
 }
 
 impl Drop for Node {
@@ -263,7 +265,8 @@ impl Operand {
 }
 
 /// Python's default recursion limit less the frames above `backward()` when the tapes
-/// were recorded: the deepest `build_topo` call the original makes there is 994.
+/// were recorded: the deepest `build_topo` call that first visits its node is call 994,
+/// and a call that finds its node already visited may be call 995 (see `fits_depth`).
 pub const PYTHON_TOPO_DEPTH: usize = 994;
 
 fn must<T>(r: Result<T, Error>, what: &str) -> T {
@@ -272,8 +275,10 @@ fn must<T>(r: Result<T, Error>, what: &str) -> T {
 
 impl Value {
     fn make(data: Number, kind: Kind, args: Vec<Value>) -> Value {
+        let height = 1 + args.iter().map(|a| a.0.borrow().height).max().unwrap_or(0);
         Value(Rc::new(RefCell::new(Node {
             id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
+            height,
             data,
             grad: 0.0,
             kind,
@@ -573,24 +578,17 @@ impl Value {
 }
 
 /// The nodes `root` depends on, children before parents: Python's `build_topo`, walked
-/// with an explicit stack. Each call, including one that finds its node already visited,
-/// counts one level of depth.
+/// with an explicit stack in operand order. With a depth limit it first decides, by
+/// [`fits_depth`], whether Python's recursive walk would stay within it.
 pub(crate) fn topo_order(root: &Value, depth_limit: Option<usize>) -> Result<Vec<Value>, Error> {
     let mut topo = Vec::new();
     let mut visited: HashSet<u64> = HashSet::new();
-    let too_deep = |depth: usize| depth_limit.is_some_and(|lim| depth > lim);
-    if too_deep(1) {
-        return Err(Error::Recursion);
-    }
     visited.insert(root.id());
     let mut stack: Vec<(Value, Vec<Value>, usize)> = vec![(root.clone(), root.children(), 0)];
     while let Some(top) = stack.last_mut() {
         if top.2 < top.1.len() {
             let child = top.1[top.2].clone();
             top.2 += 1;
-            if too_deep(stack.len() + 1) {
-                return Err(Error::Recursion);
-            }
             if visited.insert(child.id()) {
                 let kids = child.children();
                 stack.push((child, kids, 0));
@@ -600,7 +598,104 @@ pub(crate) fn topo_order(root: &Value, depth_limit: Option<usize>) -> Result<Vec
             topo.push(v);
         }
     }
+    if let Some(limit) = depth_limit {
+        // No call is deeper than the longest path from the root, so most graphs stop here.
+        if root.0.borrow().height > limit && !fits_depth(&topo, limit) {
+            return Err(Error::Recursion);
+        }
+    }
     Ok(topo)
+}
+
+/// Child orders tried by [`fits_depth`] when the answer depends on the order.
+const DEPTH_TRIALS: u64 = 63;
+
+/// In those trials, the chance that a node's first operand is walked first. Measured, not
+/// derived: CPython 3.11 puts a node's two children in a set whose order follows their
+/// addresses, and on graphs recorded under ten memory layouts the walk that keeps operand
+/// order with this chance agreed best with the original (see LOG.md, section 10).
+const OPERAND_ORDER_CHANCE: f64 = 0.7;
+
+/// Whether Python's recursive walk (`build_topo`, or `trace`'s `build`) of `topo`, whose
+/// last node is the root, stays within `limit` nested calls. Called only when the root's
+/// longest path is longer than `limit`.
+///
+/// On CPython 3.11 a call that finds its node unvisited also calls `set.add`, a C call
+/// that takes one more level of the same budget, so a first visit fails beyond `limit`
+/// and a revisit only beyond `limit + 1` (the root is call 1). The depth at which a node
+/// is first reached depends on the order of each node's two children, which follows
+/// memory addresses. If some node lies deeper than `limit` on its shortest path, every
+/// order fails. Otherwise the answer is the one most of `DEPTH_TRIALS` seeded walks give,
+/// each node's operands taken in order with chance `OPERAND_ORDER_CHANCE`: Python's
+/// likelier answer. The original's own answer to such a graph can change with the layout.
+fn fits_depth(topo: &[Value], limit: usize) -> bool {
+    let n = topo.len();
+    let index: std::collections::HashMap<u64, usize> =
+        topo.iter().enumerate().map(|(i, v)| (v.id(), i)).collect();
+    let kids: Vec<Vec<usize>> =
+        topo.iter().map(|v| v.children().iter().map(|c| index[&c.id()]).collect()).collect();
+    let root = n - 1;
+    // Shortest call depth of each node; parents come after children in topo.
+    let mut shortest = vec![usize::MAX; n];
+    shortest[root] = 1;
+    for i in (0..n).rev() {
+        for &c in &kids[i] {
+            shortest[c] = shortest[c].min(shortest[i].saturating_add(1));
+        }
+    }
+    if shortest.iter().any(|&d| d > limit) {
+        return false;
+    }
+    let mut seed: u64 = 0;
+    let fits = (0..DEPTH_TRIALS).filter(|_| walk_fits(&kids, root, limit, &mut seed)).count();
+    fits as u64 * 2 > DEPTH_TRIALS
+}
+
+/// splitmix64: the next pseudo-random number from `state`, as a float in [0, 1).
+fn next_random(state: &mut u64) -> f64 {
+    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    (z ^ (z >> 31)) as f64 / 18_446_744_073_709_551_616.0
+}
+
+/// One depth-first walk from `root`, each node's two children in operand order with
+/// chance `OPERAND_ORDER_CHANCE`: false when a first visit lies deeper than `limit` or a
+/// revisit deeper than `limit + 1`.
+fn walk_fits(kids: &[Vec<usize>], root: usize, limit: usize, seed: &mut u64) -> bool {
+    let order = |i: usize, seed: &mut u64| {
+        let mut k = kids[i].clone();
+        if k.len() == 2 && next_random(seed) >= OPERAND_ORDER_CHANCE {
+            k.swap(0, 1);
+        }
+        k
+    };
+    let mut visited = vec![false; kids.len()];
+    visited[root] = true;
+    let mut stack: Vec<(Vec<usize>, usize)> = vec![(order(root, seed), 0)];
+    while let Some(top) = stack.last_mut() {
+        if top.1 < top.0.len() {
+            let c = top.0[top.1];
+            top.1 += 1;
+            let depth = stack.len() + 1;
+            if visited[c] {
+                if depth > limit + 1 {
+                    return false;
+                }
+            } else {
+                if depth > limit {
+                    return false;
+                }
+                visited[c] = true;
+                let k = order(c, seed);
+                stack.push((k, 0));
+            }
+        } else {
+            stack.pop();
+        }
+    }
+    true
 }
 
 // --- operators: each panics where Python raises; the try_ methods return the error ----

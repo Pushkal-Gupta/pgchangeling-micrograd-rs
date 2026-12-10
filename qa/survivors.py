@@ -1,6 +1,11 @@
 """Classify the surviving mutants of a `pgchangeling mutate` run, and record the result.
 
-    python qa/survivors.py qa/work/mutation.json
+    python qa/survivors.py qa/work/mutation.json [qa/work/unit_kills.json]
+
+With the second file (written by qa/unit_kills.py), a survivor that the crate's own unit
+or doc tests fail on counts as killed, not as a survivor, and is never classified. A
+mutant inside a `#[cfg(test)]` module changes a test, not the port: it is left out of the
+score (and counted) whether the tests catch it or not.
 
 Each survivor is matched against RULES by its file and the text of its source line (so a
 rule survives edits elsewhere in the file), or found inside a `#[cfg(test)]` module. A
@@ -30,6 +35,14 @@ KILLED_AFTER: dict[tuple[str, str], str] = {
     ("src/adapter.rs:130", "'1' -> '0'"): "a network of 1,000,001 parameters (101 * 9901)",
     ("src/adapter.rs:131", "'>' -> '>='"): "a network of exactly 1,000,000 parameters",
 }
+
+# The exact int exponent minus one (value.rs, int_text_minus_one). An earlier reading
+# called these equivalent ("the same float"); an independent audit (2026-12-10) showed an
+# int base keeps the exponent exact, so they are out of the replay's reach, not equivalent.
+INT_BASE = ("only an int base makes the exact exponent minus one matter (Value(-1) ** "
+            "(2**64 + 1) and backward() gives a gradient whose sign is its parity), and "
+            "through the wrapper a nonzero int base only arises from 0**0, whose own "
+            "backward() raises ZeroDivisionError; the Rust API reaches it")
 
 RULES: list[tuple[str, str, str, str]] = [
     ("src/adapter.rs", "let y = lay.call(&Output::Many(inputs(&a[3], false)?))?;", EQ,
@@ -61,11 +74,8 @@ RULES: list[tuple[str, str, str, str]] = [
     ("src/pyrandom.rs", "let first = quot.iter().position(|&q| q != 0).unwrap_or(quot.len());", EQ,
      "the quotient of a number of 10 or more digits by 2**32 always starts with a zero "
      "digit, and leading zeros do not change the next division"),
-    ("src/value.rs", "d[i] = 9;", EQ,
-     "this exponent is beyond 2**63; any finite base raised to it, or to it minus one "
-     "computed wrongly, gives the same 0, 1 or overflow"),
-    ("src/value.rs", "d[i] -= 1;", EQ,
-     "this exponent is beyond 2**63; minus one or not, it is the same float"),
+    ("src/value.rs", "d[i] = 9;", UN, INT_BASE),
+    ("src/value.rs", "d[i] -= 1;", UN, INT_BASE),
     ("src/viz.rs", "return false;", UN,
      "quote() is never given an empty string: an empty op is not drawn, and labels hold "
      "braces"),
@@ -119,9 +129,10 @@ RULES: list[tuple[str, str, str, str]] = [
      "the depth only matters at 10,000 levels, which no request reaches"),
     ("src/json.rs", "let v = p.value(0)?;", UN,
      "the depth only matters at 10,000 levels, which no request reaches"),
-    ("src/json.rs", "Some(b',') => self.i += 1,", EQ,
+    ("src/json.rs", "Some(b',') => self.i += 1,", UN,
      "the replay writes requests with Python's json.dumps, which puts a space after each "
-     "comma, so skipping one more byte skips that space"),
+     "comma, so skipping one more byte skips that space; a compact request ({\"a\":1,"
+     "\"b\":2}) on the adapter's stdin does tell the mutant apart"),
     ("src/json.rs", "self.i += 8;", UN, "no request holds -Infinity"),
     ("src/json.rs", "if self.s.get(self.i) == Some(&b'-') {", EQ,
      "the digit loop accepts a leading minus itself; only -Infinity, which no request holds, "
@@ -158,18 +169,28 @@ RULES: list[tuple[str, str, str, str]] = [
      "init_genrand writes every word of the state before it is read"),
     ("src/pyrandom.rs", "if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {",
      UN, "from_decimal is given the digits of a JSON integer literal"),
-    ("src/value.rs", "d.insert(0, 1);", EQ,
-     "this exponent is beyond 2**63; as a float it is an even integer of magnitude at "
-     "least 1e19, and any finite base raised to it gives 0, 1 or an overflow whether the "
-     "exponent minus one is computed right or not"),
-    ("src/value.rs", "d[i] += 1;", EQ,
-     "as above: an exponent beyond 2**63 minus one gives the same float power"),
-    ("src/value.rs", "} else if d.iter().all(|&x| x == 0) {", EQ,
-     "as above: an exponent beyond 2**63 minus one gives the same float power"),
-    ("src/value.rs", "if too_deep(1) {", EQ,
-     "the adapter's depth limits are 993 and 994, so a root call at depth 1 or 2 is "
-     "never too deep"),
+    ("src/value.rs", "d.insert(0, 1);", UN, INT_BASE),
+    ("src/value.rs", "d[i] += 1;", UN, INT_BASE),
+    ("src/value.rs", "} else if d.iter().all(|&x| x == 0) {", UN, INT_BASE),
     ("src/value.rs", "if digits.trim_start_matches('-').len() > 4300 {", EQ, ""),
+    ("src/value.rs", "for i in (0..n).rev() {", EQ,
+     "topo[0] is the first node the walk finishes, which has no children (a DAG has no "
+     "child still on the stack), so it has nothing to pass on"),
+    ("src/value.rs", "shortest[c] = shortest[c].min(shortest[i].saturating_add(1));", EQ,
+     "the shortest-path test only saves time: when some node's shortest path is too deep "
+     "every walk fails too, so the majority of the walks gives the same answer"),
+    ("src/value.rs", "fits as u64 * 2 > DEPTH_TRIALS", EQ,
+     "DEPTH_TRIALS is odd (63), so twice the count never equals it"),
+    ("src/value.rs", "visited[root] = true;", EQ,
+     "the root is no node's child in its own graph, so the walk never looks it up"),
+    ("src/value.rs", "(z ^ (z >> 31)) as f64 / 18_446_744_073_709_551_616.0", UN,
+     "another stream of pseudo-random child orders; it can change the answer only for a "
+     "graph whose walks split close to half and half, and no recorded graph whose answer "
+     "was the same in all ten layouts is one"),
+    ("src/value.rs", "let depth = stack.len() + 1;", UN,
+     "moves the model's limit by two levels; the recorded graphs that close to where the "
+     "walks start to fail gave different answers in different layouts, so no fixed answer "
+     "tells the two apart"),
     ("src/viz.rs", "return !frac.is_empty() && frac.bytes().all(|c| c.is_ascii_digit());", UN,
      "no DOT name or label starts with a dot: names are node ids, labels start with { or "
      "an operator"),
@@ -205,7 +226,8 @@ def classify(file: str, line_no: int) -> tuple[str, str] | None:
     return None
 
 
-def record(m: dict, classified: int, killed_after: list[str]) -> None:
+def record(m: dict, classified: int, killed_after: list[str],
+           unit_killed: list[str] | None = None) -> None:
     """Replace the mutation entry of qa/report.json (the engine's pass rule: every
     survivor classified)."""
     from pgchangeling.qa import cli as qa_cli
@@ -216,13 +238,21 @@ def record(m: dict, classified: int, killed_after: list[str]) -> None:
     judged = m["killed"] + m["survived"]
     smp = m.get("sampled") or {}
     notes = [f"{m['mutants']} mutant(s): {m['killed']} killed, {m['survived']} survived, "
+             f"{m.get('in_test_code', 0)} in test code, "
              f"{m['unviable']} unviable, {m['timeout']} timed out; score "
              f"{m['score'] * 100:.1f}%"]
     if smp:
         notes.append(f"a sample of {smp['taken']} of the {smp['from']} mutants of src/ "
-                     f"(seed {smp['seed']}), driven by the four main tapes "
+                     f"(seed {smp['seed']}), driven by the five main tapes "
                      "(pgchangeling mutate --sample)")
     notes.append(f"kills by tape: {m['by_tape']}")
+    if m.get("in_test_code"):
+        notes.append(f"{m['in_test_code']} mutant(s) inside #[cfg(test)] modules change a test, "
+                     "not the port, and are left out of the score")
+    if unit_killed:
+        notes.append(f"{len(unit_killed)} mutant(s) the tapes left alive are killed by the "
+                     "crate's own unit or doc tests (qa/unit_kills.py) and counted as killed: "
+                     + "; ".join(unit_killed))
     notes.append(f"every survivor is classified in qa/spec.toml ([[survivor]], "
                  f"{classified} entries); earlier runs and the calls added for their "
                  "survivors are in LOG.md")
@@ -251,6 +281,32 @@ def main() -> int:
     out: list[str] = []
     missing: list[str] = []
     killed_after: list[str] = []
+    unit_killed: list[str] = []
+    units: dict[str, str] = {}
+    if len(sys.argv) > 2:
+        units = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    by_where = {}
+    for mu in rep["mutants"]:
+        if mu["status"] == "survived":
+            change = (f"'{mu['original']}' -> '{mu['replacement']}'" if mu["replacement"]
+                      else f"removed '{mu['original']}'")
+            key = (f"{mu['file']}:{mu['line']}", change)
+            by_where.setdefault(key, []).append(mu["id"])
+    in_tests: list[str] = []
+    for s in list(m["survivors"]):
+        file, _, line = s["where"].rpartition(":")
+        if int(line) >= test_lines(ROOT / file):
+            in_tests.append(f"{s['where']} {s['change']}")
+            m["survivors"].remove(s)
+    for s in list(m["survivors"]):
+        ids = by_where.get((s["where"], s["change"]), [])
+        if ids and all(units.get(i, "survived") != "survived" for i in ids):
+            unit_killed.append(f"{s['where']} {s['change']}: {units[ids[0]]}")
+            m["survivors"].remove(s)
+    m["killed"] += len(unit_killed)
+    m["survived"] -= len(unit_killed) + len(in_tests)
+    m["in_test_code"] = len(in_tests)
+    m["score"] = round(m["killed"] / (m["killed"] + m["survived"]), 4)
     for s in m["survivors"]:
         file, _, line = s["where"].rpartition(":")
         if (s["where"], s["change"]) in KILLED_AFTER:
@@ -275,7 +331,7 @@ def main() -> int:
     marker = "# --- SURVIVORS: written by qa/survivors.py from qa/work/mutation.json ---"
     text = text.split(marker)[0].rstrip("\n") + "\n\n" + marker + "\n\n" + "\n".join(out)
     spec_path.write_text(text, encoding="utf-8")
-    record(m, len(out), killed_after)
+    record(m, len(out), killed_after, unit_killed)
     print(f"{len(out)} survivor(s) classified")
     return 0
 

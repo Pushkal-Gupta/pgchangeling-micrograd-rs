@@ -7,7 +7,7 @@
 
 [package]
 name = "pgchangeling-micrograd"
-version = "0.1.0"
+version = "0.1.1"
 language = "rust"
 upstream = "micrograd (github.com/Pushkal-Gupta/micrograd)"
 upstream_version = "a0e1b7a"
@@ -689,6 +689,12 @@ class = "equivalent"
 why = "inputs as nodes or as numbers give the same products; the answer holds no input gradients."
 
 [[survivor]]
+where = "src/adapter.rs:453"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "the two differ only for a score of exactly 0.0, which needs tanh's input to be exactly 0: the bias would have to cancel the weighted inputs exactly."
+
+[[survivor]]
 where = "src/adapter.rs:578"
 change = "'true' -> 'false'"
 class = "unreachable"
@@ -749,88 +755,10 @@ class = "unreachable"
 why = "is_positive decides relu()'s gradient for an int; every int in a graph descends from relu()'s 0, a positive one only through 0**0, whose own backward() raises ZeroDivisionError, so the call fails before the gate matters."
 
 [[survivor]]
-where = "src/bigint.rs:142"
-change = "removed '!'"
-class = "unreachable"
-why = "is_positive decides relu()'s gradient for an int; every int in a graph descends from relu()'s 0, a positive one only through 0**0, whose own backward() raises ZeroDivisionError, so the call fails before the gate matters."
-
-[[survivor]]
 where = "src/bigint.rs:173"
 change = "'>' -> '>='"
 class = "equivalent"
 why = "for e == 0 the loop is over; the extra squaring changes only a value no longer read."
-
-[[survivor]]
-where = "src/bigint.rs:239"
-change = "'2' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:239"
-change = "'100' -> '101'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:239"
-change = "'100' -> '99'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:241"
-change = "'1' -> '2'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:241"
-change = "'1' -> '2'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:242"
-change = "'2' -> '3'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:243"
-change = "'2' -> '3'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:243"
-change = "'2' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:243"
-change = "'1023' -> '1024'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:244"
-change = "'1' -> '2'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:245"
-change = "removed '!'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/bigint.rs:245"
-change = "'2' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
 
 [[survivor]]
 where = "src/json.rs:79"
@@ -839,22 +767,10 @@ class = "unreachable"
 why = "no request nests 10,000 levels deep: Python's json module refuses far less."
 
 [[survivor]]
-where = "src/json.rs:103"
-change = "'1' -> '2'"
-class = "equivalent"
-why = "the replay writes requests with Python's json.dumps, which puts a space after each comma, so skipping one more byte skips that space."
-
-[[survivor]]
 where = "src/json.rs:127"
 change = "'1' -> '0'"
 class = "unreachable"
 why = "the depth only matters at 10,000 levels, which no request reaches."
-
-[[survivor]]
-where = "src/json.rs:131"
-change = "'1' -> '2'"
-class = "equivalent"
-why = "the replay writes requests with Python's json.dumps, which puts a space after each comma, so skipping one more byte skips that space."
 
 [[survivor]]
 where = "src/json.rs:163"
@@ -881,72 +797,6 @@ class = "equivalent"
 why = "writing a space as \\u0020 reads back as the same string."
 
 [[survivor]]
-where = "src/nn.rs:181"
-change = "'1' -> '2'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:181"
-change = "'1' -> '0'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:182"
-change = "'2' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:185"
-change = "'2' -> '3'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:185"
-change = "'2' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:191"
-change = "'1337' -> '1338'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:192"
-change = "'2' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:192"
-change = "'16' -> '17'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:192"
-change = "'16' -> '15'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/nn.rs:192"
-change = "'1' -> '2'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/number.rs:117"
-change = "'-' -> '+'"
-class = "equivalent"
-why = "b'0' is 48, an even number, so d + 48 and d - 48 have the same parity."
-
-[[survivor]]
 where = "src/pyfloat.rs:33"
 change = "'>' -> '>='"
 class = "equivalent"
@@ -971,50 +821,8 @@ class = "equivalent"
 why = "x is infinite in this branch, never 0."
 
 [[survivor]]
-where = "src/pyfloat.rs:173"
-change = "'7' -> '6'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyfloat.rs:175"
-change = "'-' -> '+'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyfloat.rs:175"
-change = "'324' -> '323'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyfloat.rs:200"
-change = "'-' -> '+'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyfloat.rs:200"
-change = "'320' -> '321'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyfloat.rs:200"
-change = "'320' -> '319'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
 where = "src/pyrandom.rs:20"
 change = "'32' -> '31'"
-class = "unreachable"
-why = "PyRandom::new is for Rust callers; the adapter seeds with from_decimal."
-
-[[survivor]]
-where = "src/pyrandom.rs:21"
-change = "'0' -> '1'"
 class = "unreachable"
 why = "PyRandom::new is for Rust callers; the adapter seeds with from_decimal."
 
@@ -1025,118 +833,76 @@ class = "equivalent"
 why = "init_genrand writes every word of the state before it is read."
 
 [[survivor]]
-where = "src/pyrandom.rs:74"
-change = "'||' -> '&&'"
-class = "unreachable"
-why = "from_decimal is given the digits of a JSON integer literal."
-
-[[survivor]]
 where = "src/pyrandom.rs:89"
 change = "'!=' -> '=='"
 class = "equivalent"
 why = "the quotient of a number of 10 or more digits by 2**32 always starts with a zero digit, and leading zeros do not change the next division."
 
 [[survivor]]
-where = "src/pyrandom.rs:146"
-change = "'42' -> '43'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyrandom.rs:149"
+where = "src/pyrandom.rs:89"
 change = "'0' -> '1'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/pyrandom.rs:156"
-change = "'5' -> '4'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+class = "equivalent"
+why = "the quotient of a number of 10 or more digits by 2**32 always starts with a zero digit, and leading zeros do not change the next division."
 
 [[survivor]]
 where = "src/value.rs:82"
 change = "'1' -> '0'"
-class = "equivalent"
-why = "as above: an exponent beyond 2**63 minus one gives the same float power."
+class = "unreachable"
+why = "only an int base makes the exact exponent minus one matter (Value(-1) ** (2**64 + 1) and backward() gives a gradient whose sign is its parity), and through the wrapper a nonzero int base only arises from 0**0, whose own backward() raises ZeroDivisionError; the Rust API reaches it."
 
 [[survivor]]
-where = "src/value.rs:93"
-change = "'9' -> '8'"
+where = "src/value.rs:641"
+change = "'0' -> '1'"
 class = "equivalent"
-why = "this exponent is beyond 2**63; any finite base raised to it, or to it minus one computed wrongly, gives the same 0, 1 or overflow."
+why = "topo[0] is the first node the walk finishes, which has no children (a DAG has no child still on the stack), so it has nothing to pass on."
 
 [[survivor]]
-where = "src/value.rs:95"
+where = "src/value.rs:643"
 change = "'1' -> '0'"
 class = "equivalent"
-why = "this exponent is beyond 2**63; minus one or not, it is the same float."
+why = "the shortest-path test only saves time: when some node's shortest path is too deep every walk fails too, so the majority of the walks gives the same answer."
 
 [[survivor]]
-where = "src/value.rs:684"
+where = "src/value.rs:651"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "DEPTH_TRIALS is odd (63), so twice the count never equals it."
+
+[[survivor]]
+where = "src/value.rs:660"
+change = "'31' -> '32'"
+class = "unreachable"
+why = "another stream of pseudo-random child orders; it can change the answer only for a graph whose walks split close to half and half, and no recorded graph whose answer was the same in all ten layouts is one."
+
+[[survivor]]
+where = "src/value.rs:675"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "the root is no node's child in its own graph, so the walk never looks it up."
+
+[[survivor]]
+where = "src/value.rs:681"
 change = "'+' -> '-'"
 class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+why = "moves the model's limit by two levels; the recorded graphs that close to where the walks start to fail gave different answers in different layouts, so no fixed answer tells the two apart."
 
 [[survivor]]
-where = "src/value.rs:684"
-change = "'+' -> '-'"
+where = "src/viz.rs:57"
+change = "'&&' -> '||'"
 class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+why = "no DOT name or label starts with a dot: names are node ids, labels start with { or an operator."
 
 [[survivor]]
-where = "src/value.rs:687"
-change = "'12' -> '13'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
+where = "src/viz.rs:70"
+change = "'2' -> '3'"
+class = "equivalent"
+why = "a capacity hint does not change the string."
 
 [[survivor]]
-where = "src/value.rs:688"
-change = "'12' -> '11'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/value.rs:689"
-change = "'<' -> '<='"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/value.rs:689"
-change = "'12' -> '13'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/value.rs:690"
-change = "'-' -> '+'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/value.rs:690"
-change = "'12' -> '13'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/value.rs:690"
-change = "'12' -> '11'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/value.rs:691"
-change = "'-' -> '+'"
-class = "unreachable"
-why = "a unit test in the #[cfg(test)] module; the replay never runs it (cargo test does)."
-
-[[survivor]]
-where = "src/viz.rs:50"
-change = "'false' -> 'true'"
-class = "unreachable"
-why = "quote() is never given an empty string: an empty op is not drawn, and labels hold braces."
+where = "src/viz.rs:70"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "a capacity hint does not change the string."
 
 [[survivor]]
 where = "src/viz.rs:91"
@@ -1146,18 +912,6 @@ why = "no DOT name or label starts with <: names are node ids, labels start with
 
 [[survivor]]
 where = "src/viz.rs:91"
-change = "'||' -> '&&'"
+change = "'2' -> '1'"
 class = "unreachable"
 why = "no DOT name or label starts with <: names are node ids, labels start with { or an operator."
-
-[[survivor]]
-where = "src/viz.rs:91"
-change = "'2' -> '3'"
-class = "unreachable"
-why = "no DOT name or label starts with <: names are node ids, labels start with { or an operator."
-
-[[survivor]]
-where = "src/viz.rs:114"
-change = "removed '!'"
-class = "unreachable"
-why = "edge ends are node ids and operator names, which hold no colon, so there is no port or compass part."

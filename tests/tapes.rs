@@ -12,6 +12,8 @@
 //! answer the original gave across nine layouts (fuzz/layouts.py); a port's answer
 //! matches when it is any one of them. `shadow/long/` holds the one call too slow for a
 //! 30-second replay (100 training steps), and `shadow/qa/` the release-testing tapes.
+//! `shadow/known/` holds the calls the port is known to get wrong (see the README); they
+//! are checked to still differ.
 
 use std::fs;
 use std::path::Path;
@@ -161,6 +163,19 @@ fn every_tape_matches() {
         }
     }
     assert!(failed.is_empty(), "{}", failed.join("; "));
+}
+
+/// `shadow/known/` holds calls where the port is known to answer differently from the
+/// original, each explained in the README. They must still differ: a change that makes
+/// one match should move it back to a tape.
+#[test]
+fn known_differences_still_differ() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("shadow").join("known");
+    for tape in jsonl_in(&dir) {
+        let (total, wrong) = replay(&tape);
+        println!("{}: {} of {total} calls differ, as documented", tape.display(), wrong.len());
+        assert_eq!(wrong.len(), total, "{}: a known difference now matches", tape.display());
+    }
 }
 
 #[test]

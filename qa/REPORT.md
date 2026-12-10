@@ -1,6 +1,6 @@
-# Release testing: pgchangeling-micrograd 0.1.0
+# Release testing: pgchangeling-micrograd 0.1.1
 
-Port of micrograd (github.com/Pushkal-Gupta/micrograd) a0e1b7a to rust. Verdict: **pass**, 2026-12-04.
+Port of micrograd (github.com/Pushkal-Gupta/micrograd) a0e1b7a to rust. Verdict: **pass**, 2026-12-10.
 
 | Technique | Family | Result | Cases | Passed | Measure |
 |---|---|---|---:|---:|---|
@@ -20,7 +20,7 @@ Port of micrograd (github.com/Pushkal-Gupta/micrograd) a0e1b7a to rust. Verdict:
 | mcdc | white | ok | 33354 | 33354 | conditions shown to independently affect their decision: 6 of 6 |
 | loop | white | ok | 33354 | 33354 | loop iteration classes reached (0, 1, 2, many): 25 of 28 |
 | dataflow | white | ok | 33354 | 33354 | def-use pairs exercised (all-uses: c-uses, and p-uses per branch): 116 of 116 |
-| mutation | white | ok | 300 | 206 | mutants killed: 206 of 289 |
+| mutation | white | ok | 300 | 211 | mutants killed: 211 of 253 |
 | static | white | ok | 1 | 1 | open findings (of all findings): 0 of 0 |
 | matrix | gray | ok | 6 | 6 | functions at the depth their risk requires: 6 of 6 |
 | regression | gray | ok | 33349 | 33349 | calls matching on every tape: 33349 of 33349 |
@@ -150,10 +150,12 @@ Tape: `shadow/qa/*.jsonl`. Side: original.
 Bar: the mutation score is reported and every surviving mutant is classified as equivalent or unreachable with a reason.
 Tape: `shadow/*.jsonl`. Side: port.
 
-- 300 mutant(s): 206 killed, 83 survived, 5 unviable, 6 timed out; score 71.3%
-- a sample of 300 of the 796 mutants of src/ (seed 1), driven by the four main tapes (pgchangeling mutate --sample)
-- kills by tape: {'shadow/edge.jsonl': 208, 'shadow/holdout.jsonl': 152, 'shadow/random.jsonl': 151, 'shadow/suite.jsonl': 132}
-- every survivor is classified in qa/spec.toml ([[survivor]], 83 entries); earlier runs and the calls added for their survivors are in LOG.md
+- 300 mutant(s): 211 killed, 42 survived, 37 in test code, 3 unviable, 7 timed out; score 83.4%
+- a sample of 300 of the 849 mutants of src/ (seed 1), driven by the five main tapes (pgchangeling mutate --sample)
+- kills by tape: {'shadow/depth.jsonl': 59, 'shadow/edge.jsonl': 196, 'shadow/holdout.jsonl': 144, 'shadow/random.jsonl': 143, 'shadow/suite.jsonl': 126}
+- 37 mutant(s) inside #[cfg(test)] modules change a test, not the port, and are left out of the score
+- 9 mutant(s) the tapes left alive are killed by the crate's own unit or doc tests (qa/unit_kills.py) and counted as killed: src/bigint.rs:142 removed '!': killed by cargo test --lib; src/json.rs:103 '1' -> '2': killed by cargo test --lib; src/json.rs:131 '1' -> '2': killed by cargo test --lib; src/pyrandom.rs:21 '0' -> '1': killed by cargo test --lib; src/value.rs:78 '1' -> '2': killed by cargo test --lib; src/value.rs:93 '9' -> '8': killed by cargo test --lib; src/value.rs:95 '1' -> '0': killed by cargo test --lib; src/viz.rs:57 removed '!': killed by cargo test --lib; src/viz.rs:91 '||' -> '&&': killed by cargo test --lib
+- every survivor is classified in qa/spec.toml ([[survivor]], 42 entries); earlier runs and the calls added for their survivors are in LOG.md
 - timed-out mutants count as neither killed nor survived
 
 ### static

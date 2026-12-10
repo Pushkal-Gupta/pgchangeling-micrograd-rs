@@ -3,9 +3,9 @@
 A Rust port of [micrograd by Pushkal Gupta](https://github.com/Pushkal-Gupta/micrograd)
 (commit `a0e1b7a`): a scalar autograd engine (`Value`) and a small neural network library
 (`Neuron`, `Layer`, `MLP`), plus the graph drawing helper (`draw_dot`). It is proved by
-replaying 31,275 calls recorded from the Python original, and every one matches (5 of
-them by matching one of the answers the original gives under different memory layouts;
-see below). Release testing (24 techniques) is in [`qa/REPORT.md`](https://github.com/Pushkal-Gupta/pgchangeling-micrograd-rs/blob/main/qa/REPORT.md). The crate has no dependencies.
+replaying 31,943 calls recorded from the Python original; 31,941 match (105 of them by
+matching one of the answers the original gives under different memory layouts;
+see below), and 2 graphs at the recursion limit are known to differ (below). Release testing (24 techniques) is in [`qa/REPORT.md`](https://github.com/Pushkal-Gupta/pgchangeling-micrograd-rs/blob/main/qa/REPORT.md). The crate has no dependencies.
 
 It is a worked example of PGchangeling, the replay check in PGoblin
 ([pgremlin.com](https://pgremlin.com)): record what the old code really did, replay it on
@@ -114,7 +114,9 @@ It runs `cargo test`, which runs the unit tests, the README's example and every 
 process, and checks each tape's SHA-256 and call count. `./verify.sh --full` also records
 the tapes again from the original in a fresh environment and requires every call to match
 the tape in `shadow/` within the tolerance below (not byte for byte; see "Answers that
-depend on memory layout").
+depend on memory layout"). For the depth tape it reports the calls that answer otherwise
+instead of failing: near the recursion limit a new layout can change the original's answer
+(on the last run, 4 of 666).
 
 ### Tapes
 
@@ -128,7 +130,8 @@ calls). Replayed with `cargo test`:
 | `shadow/random.jsonl` | 9,998 | `fuzz/gen_random.py`, seed 20261203: graphs of 1 to 60 ops over leaves at several scales, reused nodes, every op, odd exponents; networks, training and drawings of random shapes | 9,998 of 9,998 |
 | `shadow/edge.jsonl` | 1,042 | `fuzz/edge_cases.py`: `tanh` and `exp` around overflow, powers of negative and zero bases with every kind of exponent, division by zero and by tiny numbers, `relu` at zero and the ints it makes, reused nodes and repeated `backward()`, chains on both sides of the recursion limit (up to 100,000 nodes), malformed arguments, odd network shapes and seeds, training corner cases, DOT labels that need quoting, the wrapper's own limits; the last 31 calls were added after the mutation runs | 1,042 of 1,042 |
 | `shadow/holdout.jsonl` | 19,997 | the random generator, seed 7, recorded after the port matched the others and never used to change it | 19,997 of 19,997, on its first replay |
-| `shadow/layouts/*.jsonl` | 5 | calls whose answer depends on memory layout (below) | 5 of 5 |
+| `shadow/depth.jsonl` | 566 | graphs at the recursion limit (`fuzz/gen_depth.py`): 3 from an independent audit (2026-12-10) that version 0.1.0 got wrong, then 400 chains of 988 to 1,000 ops with a few `sub(i, 0)` nodes or skip adds (seed 99173), 25 `add(i, i - 1)` chains of 1,200 to 1,800 ops, and 240 add or mul chains with skips (seed 60601); each recorded under ten layouts, the 100 whose answer changed between layouts are in `shadow/layouts/depth.jsonl`, and 2 the port gets wrong are in `shadow/known/depth.jsonl` | 566 of 566 |
+| `shadow/layouts/*.jsonl` | 105 | calls whose answer depends on memory layout (below) | 105 of 105 |
 
 The original raised an exception on 0 suite calls, 2,738 random calls, 362 edge calls
 and 5,371 holdout calls; those count only when the port raises the same exception type.
@@ -153,7 +156,7 @@ A node keeps its inputs in a `set`, and Python orders a set of objects by their 
 addresses; `backward()` sums each gradient in that order. Floating-point addition is not
 associative, so the last bits of a gradient change from run to run: recording the same
 2,000 random calls twice gave 81 lines that differ byte for byte, none beyond the
-tolerance. In a few ill-conditioned graphs the difference is larger. Every tape was
+tolerance. In a few ill-conditioned graphs the difference is larger. The first four tapes were
 recorded again under eight other layouts (`fuzz/record.py --pad N` allocates N values
 first); 5 calls (2 random, 3 holdout) gave answers that differ beyond the tolerance. For
 one of them Python gives a gradient of `-5963037226620.0205` in one layout and
@@ -161,6 +164,10 @@ one of them Python gives a gradient of `-5963037226620.0205` in one layout and
 in `shadow/layouts/` with every answer the original gave, and a port's answer matches when
 it is one of them (`fuzz/layouts.py`). The port sums in operand order, one of the orders
 Python can take.
+
+The depth tape adds 100 graphs, recorded under ten layouts, that return a result in some
+layouts and raise `RecursionError` in others (see "Python behaviour the port keeps", on
+`backward()`).
 
 ### Coverage of the original
 
@@ -182,37 +189,44 @@ the port's own coverage, are in `qa/REPORT.md`.
 ### Mutation testing
 
 `pgchangeling mutate` changed the port's source one place at a time, rebuilt the adapter
-and replayed the four main tapes; a mutant is killed when a call that matched now
-differs. The runs took a sample of 300 mutants (seed 1); the source grew between runs, so
-each sample is drawn from a slightly different set (LOG.md has every run):
+and replayed the main tapes; a mutant is killed when a call that matched now differs.
+Each run took a sample of 300 mutants (seed 1); the source grew between runs, so each
+sample is drawn from a slightly different set (LOG.md has every run):
 
 | Run | Mutants in `src/` | Killed | Survived | Unviable | Timed out | Score |
 |---|---|---|---|---|---|---|
 | 1, edge tape of 1,011 calls | 780 | 203 | 83 | 5 | 9 | 71.0% |
 | 2, edge tape of 1,029 calls | 783 | 212 | 79 | 3 | 6 | 72.9% |
 | 3, edge tape of 1,037 calls | 783 | 216 | 75 | 3 | 6 | 74.2% |
-| 4, final source, edge tape of 1,037 calls | 796 | 203 | 89 | 2 | 6 | 69.5% |
-| 5, final source, edge tape of 1,042 calls | 796 | 206 | 83 | 5 | 6 | 71.3% |
+| 4, 0.1.0 source, edge tape of 1,037 calls | 796 | 203 | 89 | 2 | 6 | 69.5% |
+| 5, 0.1.0 source, edge tape of 1,042 calls | 796 | 206 | 83 | 5 | 6 | 71.3% |
+| 5 recounted (below) | 796 | 214 | 34 | 5 | 6 | 86.3% |
+| 6, 0.1.1 source, the depth tape added | 849 | 211 | 42 | 3 | 7 | 83.4% |
 
-Run 4 left 5 survivors at the edge of the wrapper's network limit; 5 calls were recorded
-from the original and added at the end of the edge tape, and each mutant checked again
-with `qa/check_mutants.py`. Run 5 replays that tape. Every survivor of run 5 is
-classified in `qa/spec.toml` (`[[survivor]]`, written by `qa/survivors.py`):
+Runs 1 to 5 counted a mutant inside a `#[cfg(test)]` module as a survivor, and judged
+survivors by the tapes alone. An independent audit (2026-12-10) showed two survivors of
+run 5 classed equivalent were not: `src/value.rs:95` (`1` to `0` in the exact int
+exponent minus one) fails the crate's own unit test `minus_one_is_exact`, and
+`src/json.rs:131` (`1` to `2` after a comma) fails a unit test too and is out of the
+replay's reach, not equivalent. Since then every survivor is run against `cargo test
+--lib` and `cargo test --doc` (`qa/unit_kills.py`); one they fail counts as killed, and a
+mutant inside a test module is left out of the score (it changes a test, not the port).
+Recounted this way, run 5 has 41 mutants in test code, 8 more killed by the unit tests
+(both of the above among them), and 34 survivors. Run 6 (`qa/spec.toml`, `[[survivor]]`,
+written by `qa/survivors.py`): 202 killed by the tapes and 9 by the unit tests, 37 in test
+code, and 42 survivors:
 
-- **In unit tests (41).** Inside `#[cfg(test)]` modules, which the replay does not run
-  (`cargo test` does).
-- **Not reachable by a replay (17).** Code for Rust callers (`PyRandom::new`,
-  `BigInt::neg`), the adapter's `unsupported` answer, JSON the replay never sends
-  (multi-byte UTF-8, `-Infinity`, nesting 10,000 deep), DOT names that never start with
-  `<` or `.`, an int raised to an exponent past i64 whose original never finishes, and
-  a positive int's `relu` gradient, which always sits behind a `0**0` whose own gradient
-  raises.
-- **Equivalent (25).** Bounds already excluded by an earlier branch, capacity hints, a
-  carry that cannot propagate, digits truncated to 32 bits anyway, exponents beyond 2**63
-  whose power is the same either way, and the space after a JSON separator.
-
-The score counts the unit-test and unreachable survivors as survivors; 58 of the 83 are
-in code the replay cannot reach.
+- **Not reachable by a replay (15).** Code for Rust callers (`PyRandom::new`), the
+  adapter's `unsupported` answer, JSON the replay never sends (multi-byte UTF-8, nesting
+  10,000 deep, an empty number or integer literal), DOT names that never start with `<` or `.`, a positive int's `relu` gradient, which
+  always sits behind a `0**0` whose own gradient raises, the exact int exponent minus one,
+  which only an int base can show (`Value(-1) ** (2**64 + 1)`), and two changes to the
+  recursion-limit model that move only answers the original itself gives differently in
+  different layouts.
+- **Equivalent (27).** Bounds already excluded by an earlier branch, capacity hints, a
+  carry that cannot propagate, digits truncated to 32 bits anyway, and in the
+  recursion-limit model an odd number of trials, a shortcut that only saves time and a
+  root that is never revisited.
 
 ### Release testing
 
@@ -252,7 +266,7 @@ answered within the time and memory limits.
 | MC/DC (`mcdc`) | 33,354 | pass | conditions shown to independently affect their decision: 6 of 6 |
 | Loop testing (`loop`) | 33,354 | pass | loop iteration classes reached (0, 1, 2, many): 25 of 28 |
 | Data flow (all-uses) (`dataflow`) | 33,354 | pass | def-use pairs exercised (all-uses: c-uses, and p-uses per branch): 116 of 116 |
-| Mutation (`mutation`), a sample of 300 of the 796 mutants (seed 1) | 300 | pass | mutants killed: 206 of 289 |
+| Mutation (`mutation`), a sample of 300 of the 849 mutants (seed 1) | 300 | pass | mutants killed: 211 of 253 |
 | Static analysis (`static`) | 1 | pass | open findings (of all findings): 0 of 0 |
 | Risk matrix (`matrix`) | 6 | pass | functions at the depth their risk requires: 6 of 6 |
 | Targeted regression (`regression`) | 33,349 | pass | calls matching on every tape: 33,349 of 33,349 |
@@ -281,9 +295,27 @@ These are what the original does; the port does the same, and the tapes check ea
   port.
 - `repr()` of a float: the shortest digits that read back, ties to even
   (`642427059382234.25` prints as `642427059382234.2`; Rust's own `{}` gives `.3`).
-- `backward()` recurses in Python; under the recorder (Python 3.11.4) the deepest call it
-  makes is 994 levels. The port walks the graph without recursion, so `backward()` works at any depth;
-  `try_backward_limited(Some(PYTHON_TOPO_DEPTH))` fails with `Recursion` where Python does.
+- `backward()` recurses in Python. Under the recorder (Python 3.11.4) a call that first
+  visits its node may be 994 levels deep, and a call that finds its node already visited
+  995: on 3.11 the first visit also calls `set.add`, a C call that takes one level of the
+  same budget. Which call reaches a node first follows the order of each node's two
+  children in a set, that is, their memory addresses, so near the limit the original's
+  own answer can change from run to run. The port walks the graph without recursion, so
+  `backward()` works at any depth; `try_backward_limited(Some(PYTHON_TOPO_DEPTH))` fails
+  with `Recursion` where Python does, by a model: never when the longest path fits,
+  always when some node's shortest path does not, and otherwise as most of 63 seeded
+  walks say, each taking a node's operands in order with chance 0.7. That chance was
+  measured, not derived: of the orders tried (0.5 to 1.0) it agreed best with the
+  original on graphs recorded under ten layouts. On 350 new graphs at the limit recorded
+  afterwards under ten other layouts (LOG.md, section 10), it gave the original's answer
+  on 321 of the 322 whose answer was the same in all ten layouts (0.1.0: 261) and one of
+  the original's answers on all 28 others. Version 0.1.0
+  always took operands in order and missed graphs where Python reaches a node early
+  through a short path. Two graphs of the depth tape, `add` and `mul` chains with skips
+  of 2 and about 1,550 ops, raise `RecursionError` in all ten layouts and return a
+  result in the port (`shadow/known/depth.jsonl`). The calibration is to 3.11.4: Python
+  3.12 and 3.14 count recursion differently and return a result on 4 graphs of an audit
+  tape where the port (and 3.11) fail.
 - The weights are Python's: `PyRandom` is the Mersenne Twister seeded as `random.seed(n)`
   seeds it, and `uniform(-1, 1)` is `-1 + 2 * random()`.
 
@@ -315,7 +347,8 @@ Found while porting, reported here, not changed there:
 - A neuron pairs weights and inputs with `zip`, so an input of the wrong length is
   silently cut short.
 - The exponent type check in `__pow__` is an `assert`, which `python -O` removes.
-- `backward()` recurses and fails at about 1,000 levels.
+- `backward()` recurses and fails at about 1,000 levels, and whether a graph near that
+  depth fails can depend on where its nodes sit in memory.
 - The set of children makes gradients depend, in their last bits (and in rare
   ill-conditioned graphs beyond that), on where objects sit in memory.
 - A graph that uses `0**0` (from `relu`'s int 0) cannot be backpropagated: the gradient

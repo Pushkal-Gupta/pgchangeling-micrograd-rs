@@ -109,3 +109,84 @@ equivalent (`src/adapter.rs:453`, `>` to `>=`) did not survive, so 83 are classi
 unit tests, 17 not reachable by a replay, 25 equivalent. The security probe's large inputs
 took 2 to 6 s each instead of under 1 s, with the same peak memory; other runs shared
 the machine.
+
+## 10. 0.1.1: the recursion limit and the mutation labels (2026-12-10)
+
+An independent audit replayed 19,558 new calls recorded on Python 3.11.4 and found one
+real difference and two wrong survivor labels (PGoblin's docs/CHANGELING-RELIABILITY.md).
+
+**Recursion limit.** On a 994-op chain with 167 `sub(i, 0)` nodes the original returns a
+result in every layout tried and 0.1.0 raised `RecursionError`. Two things were wrong:
+
+- The depth rule. On 3.11 a `build_topo` call that finds its node unvisited also calls
+  `set.add`, a C call that takes one level of the same budget; a call that finds its node
+  visited does not. Measured on 3.11.4 with a chain whose leaf is also a direct child of
+  the root: the walk fits one more level when the leaf is visited first. So a first visit
+  may be call 994 and a revisit call 995; 0.1.0 allowed 994 for both.
+- The child order. Python walks a node's two children in set order, which follows memory
+  addresses; 0.1.0 always took operands in order, so it went down the long chain first
+  and reached the leaf there. Python reaches it early through one of the `sub` nodes.
+
+Python's order is not uniform: on 3.11.4 consecutive values sit 128 bytes apart, so two
+children usually share a hash slot and the second one's place depends on higher address
+bits. Modelling the allocator was not attempted. Instead the port now decides by walks:
+if some node's shortest path is too deep it fails; otherwise it takes the answer most of
+63 seeded walks give, each walking a node's operands in order with chance 0.7. The chance
+was chosen by measurement. Graphs at the limit (`fuzz/gen_depth.py`) were recorded under
+ten layouts (`record.py --pad`); against the graphs whose answer was the same in all ten,
+uniform order (0.5) missed 6 of 795 and 9 of a further 112, operand order always (1.0,
+close to the 0.1.0 rule) 46 and 41, and 0.7 missed 3 and 2. On `add(i, i - 1)` chains
+the original fails from 1,325 ops in every layout, while uniform order would have
+passed them up to 1,475.
+
+These graphs, 668 in all with the audit's three, are the new tape `shadow/depth.jsonl`
+(566 calls), `shadow/layouts/depth.jsonl` (100 whose answer changed between layouts) and
+`shadow/known/depth.jsonl`: 2 graphs (add and mul chains with skips of 2, about 1,550
+ops) where the original raised `RecursionError` in all ten layouts and the port returns a
+result. 0.1.0 matched 317 of the first 345 consistent calls of the depth tape.
+
+After the choice, 350 new graphs (chains seed 31337, mix seed 777001) were recorded under
+ten other layouts: 0.1.1 matched 321 of the 322 whose answer was the same in all ten and
+gave one of the original's answers on the 28 others; 0.1.0 matched 261 of the 322. The
+one miss is an add/mul chain with skips where the original returned a result in every
+layout and the port raises `RecursionError`.
+
+The audit's four tapes on 0.1.1: 19,555 of 19,558 (a311 11,600 of 11,600, b311 3,900,
+c311 3,497 of 3,500, n311 558). The 3 in c311 are the layout-dependent gradient sums the
+audit found: the original itself gives several answers there, and the port's answer was
+seen from the original under other layouts. On the audit's 3.12.3 and 3.14.7 tapes 11,595
+of 11,600 match: 4 graphs return a result on those versions and fail on 3.11 and in the
+port, and one gradient is layout-dependent.
+
+Speed: the depth check runs only when a graph's longest path is past the limit (each node
+keeps its height), so ordinary graphs pay one comparison. The README's benchmark was
+measured on 0.1.0 and not run again.
+
+**Mutation labels.** The audit refuted 2 of 10 sampled equivalent claims: `src/value.rs:95`
+(`1` to `0`) fails the crate's unit test `minus_one_is_exact`, and `src/json.rs:131` (`1`
+to `2`) is reachable by a compact request, so not equivalent. Survivors had been judged
+by the tapes alone and the unit tests never run on them. Now `qa/unit_kills.py` runs
+`cargo test --lib` and `cargo test --doc` on every survivor; one that fails counts as
+killed, and a mutant inside a `#[cfg(test)]` module is left out of the score. The rules
+in `qa/survivors.py` for the exact int exponent minus one now say unreachable, not
+equivalent: an int base shows them, and the wrapper never builds one with a working
+backward.
+
+Run 5 recounted: of its 83 survivors, 41 were in test code and 8 more fail the unit tests
+(both refuted ones among them), leaving 34: 214 killed of 248, 86.3%, not 71.3%. Run 6 on
+the 0.1.1 source with the depth tape added as a fifth tape: 300 of 849 mutants (seed 1),
+202 killed by the tapes, 9 by the unit tests (including `value.rs:95` and `json.rs:131`
+again), 37 in test code, 42 survived (27 equivalent, 15 unreachable), 3 unviable, 7 timed
+out: 211 of 253, 83.4%. The other release-testing techniques were not run again for 0.1.1;
+their rows in `qa/REPORT.md` are from 2026-12-04.
+
+`./verify.sh --full` on 0.1.1 (Python 3.11.4 in a fresh environment): the suite (232),
+random (10,000), edge (1,042) and holdout (20,000) recordings answer as the tapes say.
+The script had passed one path to `fuzz/gen_suite.py`, which takes two (the suite plan and
+the long plan), and stopped there; it now passes both. The depth plan recorded with the
+coverage probe on failed 9 graphs that succeed without it: the probe takes stack depth,
+so `fuzz/record.py`'s note that the tape is the same either way does not hold at the
+limit, and the depth tape is now recorded without it. Recorded so, 662 of its 666 calls
+answered as the tape says; the other 4 had answered alike under the ten layouts of the
+tape and answered the other way under this one, so `--full` reports that comparison
+rather than requiring it.

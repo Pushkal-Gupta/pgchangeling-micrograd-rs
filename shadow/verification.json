@@ -18,9 +18,14 @@
     "cargo test (tests/tapes.rs) and pgchangeling replay compare two integers exactly and any other two numbers with math.isclose (relative 1e-9, absolute 1e-12); strings and booleans exactly; lists in order; objects as maps",
     "an exception matches when the type name is the same; messages are not compared",
     "a non-finite float is written as the string inf, -inf or nan by both sides",
-    "shadow/layouts/*.jsonl hold the calls whose answer depends on memory layout, each with every answer the original gave across nine layouts; a port's answer matches when it is one of them (cargo test only)"
+    "shadow/layouts/*.jsonl hold the calls whose answer depends on memory layout, each with every answer the original gave across nine layouts (ten for depth.jsonl); a port's answer matches when it is one of them (cargo test only)"
   ],
   "layouts": [
+    {
+      "file": "shadow/layouts/depth.jsonl",
+      "sha256": "6ec1c88221610f93c3c48d64e1d2cc27ad02c95a6150058f5a6747eb42433577",
+      "calls": 100
+    },
     {
       "file": "shadow/layouts/edge.jsonl",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -48,6 +53,20 @@
     }
   ],
   "tapes": [
+    {
+      "file": "shadow/depth.jsonl",
+      "role": "depth",
+      "sha256": "22d90bdd185dd359ceb2bc70b540a1393af8884f77cb026ff8997717bc3c7a30",
+      "calls": 566,
+      "matched": 566
+    },
+    {
+      "file": "shadow/known/depth.jsonl",
+      "role": "known difference",
+      "sha256": "d77b15cb39e08fb7ac40fa3e4c0e97b3e55a59029b978037758ddec9a957dde5",
+      "calls": 2,
+      "matched": 0
+    },
     {
       "file": "shadow/edge.jsonl",
       "role": "edge",
@@ -144,18 +163,21 @@
   },
   "mutation": {
     "tool": "pgchangeling mutate",
-    "driven_by": "tape replay only",
+    "driven_by": "tape replay, then the crate's own unit and doc tests on each survivor (qa/unit_kills.py)",
     "mutants": 300,
-    "killed": 203,
-    "survived": 89,
-    "unviable": 2,
-    "timeout": 6,
-    "score": 0.6952,
+    "killed": 211,
+    "killed_by_unit_tests": 9,
+    "survived": 42,
+    "in_test_code": 37,
+    "unviable": 3,
+    "timeout": 7,
+    "score": 0.834,
     "by_tape": {
-      "shadow/edge.jsonl": 205,
-      "shadow/holdout.jsonl": 154,
-      "shadow/random.jsonl": 153,
-      "shadow/suite.jsonl": 134
+      "shadow/depth.jsonl": 59,
+      "shadow/edge.jsonl": 196,
+      "shadow/holdout.jsonl": 144,
+      "shadow/random.jsonl": 143,
+      "shadow/suite.jsonl": 126
     },
     "operators": [
       "arithmetic",
@@ -173,26 +195,6 @@
       {
         "where": "src/adapter.rs:116",
         "change": "'1' -> '0'"
-      },
-      {
-        "where": "src/adapter.rs:129",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "src/adapter.rs:130",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "src/adapter.rs:130",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "src/adapter.rs:130",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "src/adapter.rs:131",
-        "change": "'>' -> '>='"
       },
       {
         "where": "src/adapter.rs:327",
@@ -247,76 +249,16 @@
         "change": "removed '!'"
       },
       {
-        "where": "src/bigint.rs:142",
-        "change": "removed '!'"
-      },
-      {
         "where": "src/bigint.rs:173",
         "change": "'>' -> '>='"
-      },
-      {
-        "where": "src/bigint.rs:239",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "src/bigint.rs:239",
-        "change": "'100' -> '101'"
-      },
-      {
-        "where": "src/bigint.rs:239",
-        "change": "'100' -> '99'"
-      },
-      {
-        "where": "src/bigint.rs:241",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "src/bigint.rs:241",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "src/bigint.rs:242",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "src/bigint.rs:243",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "src/bigint.rs:243",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "src/bigint.rs:243",
-        "change": "'1023' -> '1024'"
-      },
-      {
-        "where": "src/bigint.rs:244",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "src/bigint.rs:245",
-        "change": "removed '!'"
-      },
-      {
-        "where": "src/bigint.rs:245",
-        "change": "'2' -> '1'"
       },
       {
         "where": "src/json.rs:79",
         "change": "'>' -> '>='"
       },
       {
-        "where": "src/json.rs:103",
-        "change": "'1' -> '2'"
-      },
-      {
         "where": "src/json.rs:127",
         "change": "'1' -> '0'"
-      },
-      {
-        "where": "src/json.rs:131",
-        "change": "'1' -> '2'"
       },
       {
         "where": "src/json.rs:163",
@@ -335,50 +277,6 @@
         "change": "'<' -> '<='"
       },
       {
-        "where": "src/nn.rs:181",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "src/nn.rs:181",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "src/nn.rs:182",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "src/nn.rs:185",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "src/nn.rs:185",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "src/nn.rs:191",
-        "change": "'1337' -> '1338'"
-      },
-      {
-        "where": "src/nn.rs:192",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "src/nn.rs:192",
-        "change": "'16' -> '17'"
-      },
-      {
-        "where": "src/nn.rs:192",
-        "change": "'16' -> '15'"
-      },
-      {
-        "where": "src/nn.rs:192",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "src/number.rs:117",
-        "change": "'-' -> '+'"
-      },
-      {
         "where": "src/pyfloat.rs:33",
         "change": "'>' -> '>='"
       },
@@ -395,116 +293,60 @@
         "change": "'>' -> '>='"
       },
       {
-        "where": "src/pyfloat.rs:173",
-        "change": "'7' -> '6'"
-      },
-      {
-        "where": "src/pyfloat.rs:175",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "src/pyfloat.rs:175",
-        "change": "'324' -> '323'"
-      },
-      {
-        "where": "src/pyfloat.rs:200",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "src/pyfloat.rs:200",
-        "change": "'320' -> '321'"
-      },
-      {
-        "where": "src/pyfloat.rs:200",
-        "change": "'320' -> '319'"
-      },
-      {
         "where": "src/pyrandom.rs:20",
         "change": "'32' -> '31'"
-      },
-      {
-        "where": "src/pyrandom.rs:21",
-        "change": "'0' -> '1'"
       },
       {
         "where": "src/pyrandom.rs:33",
         "change": "'0' -> '1'"
       },
       {
-        "where": "src/pyrandom.rs:74",
-        "change": "'||' -> '&&'"
-      },
-      {
         "where": "src/pyrandom.rs:89",
         "change": "'!=' -> '=='"
       },
       {
-        "where": "src/pyrandom.rs:146",
-        "change": "'42' -> '43'"
-      },
-      {
-        "where": "src/pyrandom.rs:149",
+        "where": "src/pyrandom.rs:89",
         "change": "'0' -> '1'"
-      },
-      {
-        "where": "src/pyrandom.rs:156",
-        "change": "'5' -> '4'"
       },
       {
         "where": "src/value.rs:82",
         "change": "'1' -> '0'"
       },
       {
-        "where": "src/value.rs:93",
-        "change": "'9' -> '8'"
+        "where": "src/value.rs:641",
+        "change": "'0' -> '1'"
       },
       {
-        "where": "src/value.rs:95",
+        "where": "src/value.rs:643",
         "change": "'1' -> '0'"
       },
       {
-        "where": "src/value.rs:684",
+        "where": "src/value.rs:651",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "src/value.rs:660",
+        "change": "'31' -> '32'"
+      },
+      {
+        "where": "src/value.rs:675",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "src/value.rs:681",
         "change": "'+' -> '-'"
       },
       {
-        "where": "src/value.rs:684",
-        "change": "'+' -> '-'"
+        "where": "src/viz.rs:57",
+        "change": "'&&' -> '||'"
       },
       {
-        "where": "src/value.rs:687",
-        "change": "'12' -> '13'"
+        "where": "src/viz.rs:70",
+        "change": "'2' -> '3'"
       },
       {
-        "where": "src/value.rs:688",
-        "change": "'12' -> '11'"
-      },
-      {
-        "where": "src/value.rs:689",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "src/value.rs:689",
-        "change": "'12' -> '13'"
-      },
-      {
-        "where": "src/value.rs:690",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "src/value.rs:690",
-        "change": "'12' -> '13'"
-      },
-      {
-        "where": "src/value.rs:690",
-        "change": "'12' -> '11'"
-      },
-      {
-        "where": "src/value.rs:691",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "src/viz.rs:50",
-        "change": "'false' -> 'true'"
+        "where": "src/viz.rs:70",
+        "change": "'2' -> '1'"
       },
       {
         "where": "src/viz.rs:91",
@@ -512,22 +354,14 @@
       },
       {
         "where": "src/viz.rs:91",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "src/viz.rs:91",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "src/viz.rs:114",
-        "change": "removed '!'"
+        "change": "'2' -> '1'"
       }
     ],
     "sampled": {
-      "from": 796,
+      "from": 849,
       "taken": 300,
       "seed": 1
     }
   },
-  "verified": "2026-12-03"
+  "verified": "2026-12-10"
 }
