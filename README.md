@@ -184,6 +184,9 @@ coverage.py 7.18.0 in branch mode over `Code/valueClass.py`, `Code/neuralNet.py`
 | holdout | 147 of 147 | 24 of 24 |
 | long (one call) | 109 of 147 | 14 of 24 |
 
+Branches run: 24 of 24 in the measured modules of the original, 24 of 24 in ported code.
+Nothing in the measured modules is declared not ported, so the two figures are the same.
+
 The suite never calls `c - v` (`__rsub__`) or `c / v` (`__rtruediv__`); the edge tape never
 calls `c - v`. Path, condition, MC/DC, loop and data-flow coverage of the original, and
 the port's own coverage, are in `qa/REPORT.md`.

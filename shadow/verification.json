@@ -162,6 +162,18 @@
           24
         ]
       }
+    },
+    "not_ported": [],
+    "ported": {
+      "branches": [
+        24,
+        24
+      ],
+      "of_whole": [
+        24,
+        24
+      ],
+      "missed": []
     }
   },
   "mutation": {
