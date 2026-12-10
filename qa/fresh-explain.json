@@ -1,0 +1,9 @@
+[
+  {
+    "fn": "micrograd_calls:expr",
+    "source": "random",
+    "kind": "error",
+    "sub": "result -> RecursionError",
+    "reason": "one frame of the harness, not the port: pgchangeling fresh calls expr directly, while the Recorder that recorded every tape calls it through its wrapper, one frame deeper. Graphs that sit one level from the limit return a result in the first and raise RecursionError in the second. On seed 142087905046488 (Python 3.11.4), all 6 calls of this group raised RecursionError when recorded through the Recorder by fuzz/record.py under ten layouts, and the port agreed with that recording on all 228 calls of 900 ops or more. qa/fresh_check.py records every call shown for this group through the Recorder again on each run and fails unless the original then gives the port's answer."
+  }
+]

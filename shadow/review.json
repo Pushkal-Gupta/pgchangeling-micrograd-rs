@@ -1,0 +1,439 @@
+{
+  "review": {
+    "tool": "changeling review",
+    "blind": "the review saw each survivor's place and change, never its reason",
+    "source_sha256": "2ed04c16dab01b4793ff611f793ca5cc1c0002c13be12340da748cfc66b55da3",
+    "files": [
+      "src/adapter.rs",
+      "src/bigint.rs",
+      "src/bin/pgchangeling-adapter.rs",
+      "src/json.rs",
+      "src/lib.rs",
+      "src/nn.rs",
+      "src/number.rs",
+      "src/pyfloat.rs",
+      "src/pyrandom.rs",
+      "src/value.rs",
+      "src/viz.rs"
+    ],
+    "tests": [
+      "cargo test --release --quiet --lib"
+    ],
+    "probes": {
+      "seed": 0,
+      "sent": {
+        "generated": 200,
+        "compact": 200,
+        "compact utf-8": 200,
+        "keys reversed": 200
+      },
+      "answered": {
+        "generated": 200,
+        "compact": 200,
+        "compact utf-8": 200,
+        "keys reversed": 200
+      }
+    },
+    "counts": {
+      "equivalent": 42
+    },
+    "stands": {
+      "agrees": 42
+    },
+    "claims": {
+      "equivalent": 27,
+      "out of reach": 15
+    },
+    "refuted": 0,
+    "equivalence_claims": 27,
+    "equivalence_refuted": 0,
+    "refutation_rate": 0.0,
+    "reviewed_score": 1.0,
+    "reviewed_score_rule": "killed / (killed + survived - equivalent by review); out of reach and killed by tests or probe stay as not killed",
+    "all_reviewed": true
+  },
+  "survivors": [
+    {
+      "where": "src/adapter.rs:116",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "a count below i64's range is negative either way, and range() of any negative count is empty.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:116",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "a count below i64's range is negative either way, and range() of any negative count is empty.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:327",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "inputs as nodes or as numbers give the same products; the answer holds no input gradients.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:355",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "inputs as nodes or as numbers give the same products; the answer holds no input gradients.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:453",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "the two differ only for a score of exactly 0.0, which needs tanh's input to be exactly 0: the bias would have to cancel the weighted inputs exactly.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:578",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "the unsupported answer is for a request that is not JSON or names no wrapper function; every recorded call is a wrapper call, so no replay sends one.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:27",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "a capacity hint does not change the number.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:72",
+      "change": "'32' -> '33'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "this is the carry loop after a row of the product, where t = out[k] + carry with out[k] still 0, so t is below 2**32 and both shifts give 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:73",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "carry propagation past out[i + len(b)] never happens: that limb is still 0 when row i ends, so the carry stops there after one step.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:82",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "a zero marked negative still prints as 0, converts to 0.0, and relu() of it is the int 0 either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:89",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "for v = 0 the magnitude is empty, so the sign is false either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:99",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "from_decimal is given the digits of a JSON integer literal, which are never empty or other than digits.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:103",
+      "change": "'9' -> '8'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "each chunk's scale is computed from its own length, so chunks of 8 give the same number.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:118",
+      "change": "'32' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "after a chunk of at most 9 digits the carry is below 2**32, so it is pushed in one step and the shift only ends the loop.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:137",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "out of reach",
+      "why": "is_positive decides relu()'s gradient for an int; every int in a graph descends from relu()'s 0, a positive one only through 0**0, whose own backward() raises ZeroDivisionError, so the call fails before the gate matters.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/bigint.rs:173",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "for e == 0 the loop is over; the extra squaring changes only a value no longer read.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:79",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "no request nests 10,000 levels deep: Python's json module refuses far less.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:127",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "the depth only matters at 10,000 levels, which no request reaches.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:163",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "no request holds a number that is empty or a lone minus.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:239",
+      "change": "'3' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "the replay sends ASCII only; multi-byte UTF-8 reaches only cargo test's in-process replay.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:255",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "the depth only matters at 10,000 levels, which no request reaches.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:272",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "writing a space as \\u0020 reads back as the same string.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyfloat.rs:33",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "iw is infinite in this branch, never 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyfloat.rs:41",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "iw == 0 returned 1.0 at the top, so iw > 0 and iw >= 0 agree here.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyfloat.rs:136",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "scientific notation is used only for exponents below -4 or above 15, never 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyfloat.rs:153",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "x is infinite in this branch, never 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrandom.rs:20",
+      "change": "'32' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "PyRandom::new is for Rust callers; the adapter seeds with from_decimal.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrandom.rs:33",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "init_genrand writes every word of the state before it is read.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrandom.rs:89",
+      "change": "'!=' -> '=='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "the quotient of a number of 10 or more digits by 2**32 always starts with a zero digit, and leading zeros do not change the next division.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrandom.rs:89",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "the quotient of a number of 10 or more digits by 2**32 always starts with a zero digit, and leading zeros do not change the next division.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:82",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "only an int base makes the exact exponent minus one matter (Value(-1) ** (2**64 + 1) and backward() gives a gradient whose sign is its parity), and through the wrapper a nonzero int base only arises from 0**0, whose own backward() raises ZeroDivisionError; the Rust API reaches it.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:641",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "topo[0] is the first node the walk finishes, which has no children (a DAG has no child still on the stack), so it has nothing to pass on.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:643",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "the shortest-path test only saves time: when some node's shortest path is too deep every walk fails too, so the majority of the walks gives the same answer.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:651",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "DEPTH_TRIALS is odd (63), so twice the count never equals it.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:660",
+      "change": "'31' -> '32'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "another stream of pseudo-random child orders; it can change the answer only for a graph whose walks split close to half and half, and no recorded graph whose answer was the same in all ten layouts is one.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:675",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "the root is no node's child in its own graph, so the walk never looks it up.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/value.rs:681",
+      "change": "'+' -> '-'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "moves the model's limit by two levels; the recorded graphs that close to where the walks start to fail gave different answers in different layouts, so no fixed answer tells the two apart.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/viz.rs:57",
+      "change": "'&&' -> '||'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "no DOT name or label starts with a dot: names are node ids, labels start with { or an operator.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/viz.rs:70",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "a capacity hint does not change the string.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/viz.rs:70",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "a capacity hint does not change the string.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/viz.rs:91",
+      "change": "'&&' -> '||'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "out of reach",
+      "why": "no DOT name or label starts with <: names are node ids, labels start with { or an operator.",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/viz.rs:91",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "out of reach",
+      "why": "no DOT name or label starts with <: names are node ids, labels start with { or an operator.",
+      "stands": "agrees"
+    }
+  ]
+}

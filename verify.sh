@@ -24,7 +24,8 @@ python3 - <<'PY'
 import hashlib, json
 v = json.load(open("shadow/verification.json"))
 bad = 0
-for t in v["tapes"]:
+# The tapes, and the calls kept apart as known differences (they never count as matched).
+for t in v["tapes"] + [d for d in v.get("divergences", []) if "file" in d]:
     data = open(t["file"], "rb").read()
     calls = data.count(b"\n")
     ok = hashlib.sha256(data).hexdigest() == t["sha256"] and calls == t["calls"]

@@ -55,17 +55,10 @@
   "tapes": [
     {
       "file": "shadow/depth.jsonl",
-      "role": "depth",
+      "role": "edge",
       "sha256": "22d90bdd185dd359ceb2bc70b540a1393af8884f77cb026ff8997717bc3c7a30",
       "calls": 566,
       "matched": 566
-    },
-    {
-      "file": "shadow/known/depth.jsonl",
-      "role": "known difference",
-      "sha256": "d77b15cb39e08fb7ac40fa3e4c0e97b3e55a59029b978037758ddec9a957dde5",
-      "calls": 2,
-      "matched": 0
     },
     {
       "file": "shadow/edge.jsonl",
@@ -101,6 +94,16 @@
       "sha256": "333ce91ed299b33ed9c6d878f55c1520056212266ec4e38e42c5e314b3ad566a",
       "calls": 232,
       "matched": 232
+    }
+  ],
+  "divergences": [
+    {
+      "what": "2 graphs at the recursion limit, add and mul chains with skips of 2 and about 1,550 ops: the original raises RecursionError under all ten recorded layouts and the port returns a result",
+      "why": "the port decides near-limit graphs by a fitted model of Python's set order (README, on backward()); these calls are kept apart from the tapes so that they never count as matched, and cargo test (known_differences_still_differ) fails if one starts to match",
+      "file": "shadow/known/depth.jsonl",
+      "sha256": "d77b15cb39e08fb7ac40fa3e4c0e97b3e55a59029b978037758ddec9a957dde5",
+      "calls": 2,
+      "matched": 0
     }
   ],
   "coverage": {

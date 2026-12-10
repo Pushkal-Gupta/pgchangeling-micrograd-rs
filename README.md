@@ -3,9 +3,11 @@
 A Rust port of [micrograd by Pushkal Gupta](https://github.com/Pushkal-Gupta/micrograd)
 (commit `a0e1b7a`): a scalar autograd engine (`Value`) and a small neural network library
 (`Neuron`, `Layer`, `MLP`), plus the graph drawing helper (`draw_dot`). It is proved by
-replaying 31,943 calls recorded from the Python original; 31,941 match (105 of them by
-matching one of the answers the original gives under different memory layouts;
-see below), and 2 graphs at the recursion limit are known to differ (below). Release testing (24 techniques) is in [`qa/REPORT.md`](https://github.com/Pushkal-Gupta/pgchangeling-micrograd-rs/blob/main/qa/REPORT.md). The crate has no dependencies.
+replaying 31,941 calls recorded from the Python original on Python 3.11.4, the reference
+it follows (Unicode 14.0.0); all 31,941 match, 105 of them by matching one of the answers
+the original gives under different memory layouts (see below). 2 more graphs at the
+recursion limit are known to differ; they are kept apart in `shadow/known/` and never
+count as matched (below). Release testing (24 techniques) is in [`qa/REPORT.md`](https://github.com/Pushkal-Gupta/pgchangeling-micrograd-rs/blob/main/qa/REPORT.md). The crate has no dependencies.
 
 It is a worked example of PGchangeling, the replay check in PGoblin
 ([pgremlin.com](https://pgremlin.com)): record what the old code really did, replay it on
@@ -276,6 +278,35 @@ answered within the time and memory limits.
 | Security (`security`) | 37 | pass | security checks passed: 3 of 3 |
 
 Verdict: pass (2026-12-03).
+
+### Fresh inputs and the release gate
+
+API coverage: 28 of 28 public callables of the original ported, 0 called by name on a tape
+
+None is called by name because every tape calls the six wrappers in
+`fuzz/micrograd_calls.py`, which reach all 28 (`shadow/api.json`).
+
+`pgchangeling release-check` gates a release on five stages: the manifest, the
+fresh-input stage, a blind review of every mutation survivor, the API report and a check
+of this README. `qa/fresh.sh` runs the fresh-input stage on Python 3.11.4: random calls of
+every wrapper from a seed chosen at run time, written from micrograd's documentation by a
+separate spec (pgchangeling's `examples/fresh/micrograd.py`), plus the shared probes.
+
+Its one disagreement group comes from the check itself, not the port. The stage calls `expr` directly,
+one frame shallower than the Recorder that recorded every tape, so a graph one level from
+the recursion limit can return a result there and raise `RecursionError` under the
+Recorder. On seed 142087905046488 the stage found 6 such calls (994 to 996 ops). Recorded
+through the Recorder (`fuzz/record.py`) under ten layouts, the original raised
+`RecursionError` on all 6, as the port does, and the port agreed with that recording on
+all 228 calls of 900 ops or more. `qa/fresh-explain.json` accepts the group, and
+`qa/fresh_check.py` records every call the stage shows for it through the Recorder again,
+on each run, and fails unless the original then gives the port's answer.
+
+The blind review (`shadow/review.json`) rebuilt each of the 42 survivors of run 6: no
+probe, spelling or unit test told any of them apart, and every reason in `qa/spec.toml`
+agrees. The 2 known differences are listed under `divergences` in
+`shadow/verification.json` with their hash, not among the tapes, so they never count as
+matched; `cargo test` fails if one of them starts to match.
 
 ### Python behaviour the port keeps
 

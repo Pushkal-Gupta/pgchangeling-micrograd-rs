@@ -1,0 +1,301 @@
+{
+  "api": {
+    "tool": "pgchangeling api",
+    "original": {
+      "python": "/private/tmp/claude-501/s/565772230616/scratchpad/gate3/venv311/bin/python",
+      "modules": [
+        "Code.valueClass",
+        "Code.neuralNet",
+        "Visualize.visualizeGraph"
+      ]
+    },
+    "source_sha256": "36c9a016c8632849f6d723aa303f244382332372e9299c8fdc1729cb2de64ee0",
+    "files": [
+      "src/bigint.rs",
+      "src/lib.rs",
+      "src/nn.rs",
+      "src/number.rs",
+      "src/pyfloat.rs",
+      "src/pyrandom.rs",
+      "src/value.rs",
+      "src/viz.rs"
+    ],
+    "counts": {
+      "class": {
+        "names": 4,
+        "ported": 4,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "function": {
+        "names": 2,
+        "ported": 2,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "method": {
+        "names": 22,
+        "ported": 22,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      }
+    },
+    "line": "API coverage: 28 of 28 public callables of the original ported, 0 called by name on a tape",
+    "adapter_logic_flags": []
+  },
+  "names": [
+    {
+      "module": "Code.valueClass",
+      "name": "Value",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__repr__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value implements debug",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__add__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_add",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__radd__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_radd",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__neg__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value implements neg",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__sub__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_sub",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__rsub__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_rsub",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__mul__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_mul",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__rmul__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_rmul",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__truediv__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_div",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__rtruediv__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.try_rdiv",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.tanh",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.tanh",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.relu",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.relu",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.exp",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.exp",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.__pow__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.pow",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.valueClass",
+      "name": "Value.backward",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/value.rs: Value.backward",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "Layer",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: Layer",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "Layer.__call__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: Layer.call",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "Layer.parameters",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: Layer.parameters",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "MLP",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: MLP",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "MLP.__call__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: MLP.call",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "MLP.parameters",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: MLP.parameters",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "MLP.zero_grad",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: MLP.zero_grad",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "Neuron",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: Neuron",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "Neuron.__call__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: Neuron.call",
+      "tape_calls": 0
+    },
+    {
+      "module": "Code.neuralNet",
+      "name": "Neuron.parameters",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/nn.rs: Neuron.parameters",
+      "tape_calls": 0
+    },
+    {
+      "module": "Visualize.visualizeGraph",
+      "name": "draw_dot",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/viz.rs: draw_dot",
+      "tape_calls": 0
+    },
+    {
+      "module": "Visualize.visualizeGraph",
+      "name": "trace",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/viz.rs: trace",
+      "tape_calls": 0
+    }
+  ],
+  "adapter_logic": []
+}
